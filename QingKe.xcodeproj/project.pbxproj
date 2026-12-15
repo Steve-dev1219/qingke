@@ -1,0 +1,187 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000000000000000000001 = {isa = PBXBuildFile; fileRef = A10000000000000000000001; };
+		B10000000000000000000002 = {isa = PBXBuildFile; fileRef = A10000000000000000000002; };
+		B10000000000000000000003 = {isa = PBXBuildFile; fileRef = A10000000000000000000003; };
+		B10000000000000000000004 = {isa = PBXBuildFile; fileRef = A10000000000000000000006; };
+		B10000000000000000000005 = {isa = PBXBuildFile; fileRef = A10000000000000000000007; };
+		B10000000000000000000006 = {isa = PBXBuildFile; fileRef = A10000000000000000000008; };
+		B10000000000000000000007 = {isa = PBXBuildFile; fileRef = A10000000000000000000009; };
+		B10000000000000000000008 = {isa = PBXBuildFile; fileRef = A1000000000000000000000A; };
+		B10000000000000000000009 = {isa = PBXBuildFile; fileRef = A1000000000000000000000B; };
+		B1000000000000000000000A = {isa = PBXBuildFile; fileRef = A1000000000000000000000C; };
+		B1000000000000000000000B = {isa = PBXBuildFile; fileRef = A1000000000000000000000D; };
+		B1000000000000000000000C = {isa = PBXBuildFile; fileRef = A1000000000000000000000E; };
+		B1000000000000000000000D = {isa = PBXBuildFile; fileRef = A1000000000000000000000F; };
+		B1000000000000000000000E = {isa = PBXBuildFile; fileRef = A10000000000000000000010; };
+		B1000000000000000000000F = {isa = PBXBuildFile; fileRef = A10000000000000000000011; };
+		B10000000000000000000010 = {isa = PBXBuildFile; fileRef = A10000000000000000000014; };
+		B10000000000000000000015 = {isa = PBXBuildFile; fileRef = A10000000000000000000005; };
+		B10000000000000000000016 = {isa = PBXBuildFile; fileRef = A10000000000000000000021; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B20000000000000000000001 = {isa = PBXBuildFile; fileRef = A10000000000000000000001; };
+		B20000000000000000000002 = {isa = PBXBuildFile; fileRef = A10000000000000000000002; };
+		B20000000000000000000003 = {isa = PBXBuildFile; fileRef = A10000000000000000000012; };
+		B20000000000000000000004 = {isa = PBXBuildFile; fileRef = A10000000000000000000013; };
+		B20000000000000000000005 = {isa = PBXBuildFile; fileRef = A10000000000000000000014; };
+		B20000000000000000000006 = {isa = PBXBuildFile; fileRef = A10000000000000000000017; };
+		B10000000000000000000017 = {isa = PBXBuildFile; fileRef = A10000000000000000000022; };
+		B10000000000000000000018 = {isa = PBXBuildFile; fileRef = A10000000000000000000023; };
+		B20000000000000000000007 = {isa = PBXBuildFile; fileRef = A10000000000000000000022; };
+		B20000000000000000000008 = {isa = PBXBuildFile; fileRef = A10000000000000000000024; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E10000000000000000000004 = {isa = PBXContainerItemProxy; containerPortal = F10000000000000000000001; proxyType = 1; remoteGlobalIDString = E10000000000000000000002; remoteInfo = QingKeWidget; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D10000000000000000000004 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (B10000000000000000000016, ); name = "Embed App Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseModels.swift; sourceTree = "<group>"; };
+		A10000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
+		A10000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QingKeApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QingKe.entitlements; sourceTree = "<group>"; };
+		A10000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseRecord.swift; sourceTree = "<group>"; };
+		A10000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		A10000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		A10000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewImporter.swift; sourceTree = "<group>"; };
+		A1000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcademicDetector.swift; sourceTree = "<group>"; };
+		A1000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleParsers.swift; sourceTree = "<group>"; };
+		A1000000000000000000000C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1000000000000000000000D = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		A1000000000000000000000E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekView.swift; sourceTree = "<group>"; };
+		A1000000000000000000000F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseEditView.swift; sourceTree = "<group>"; };
+		A10000000000000000000010 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportView.swift; sourceTree = "<group>"; };
+		A10000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A10000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QingKeWidgetBundle.swift; sourceTree = "<group>"; };
+		A10000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QingKeWidget.swift; sourceTree = "<group>"; };
+		A10000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextCourseIntent.swift; sourceTree = "<group>"; };
+		A10000000000000000000015 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QingKeWidget.entitlements; sourceTree = "<group>"; };
+		A10000000000000000000016 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000017 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10000000000000000000018 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000020 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QingKe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000022 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextCourseActivityAttributes.swift; sourceTree = "<group>"; };
+		A10000000000000000000023 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
+		A10000000000000000000024 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextCourseLiveActivity.swift; sourceTree = "<group>"; };
+		A10000000000000000000021 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = QingKeWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D10000000000000000000002 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		D20000000000000000000002 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (C10000000000000000000002, C10000000000000000000003, C10000000000000000000008, C10000000000000000000009, );
+			sourceTree = "<group>";
+		};
+		C10000000000000000000002 = {
+			isa = PBXGroup;
+			children = (A10000000000000000000001, A10000000000000000000002, A10000000000000000000022, );
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000003 = {
+			isa = PBXGroup;
+			children = (A10000000000000000000003, A10000000000000000000004, A10000000000000000000018, A10000000000000000000005, C10000000000000000000004, C10000000000000000000005, C10000000000000000000006, C10000000000000000000007, );
+			path = QingKe;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000004 = {
+			isa = PBXGroup;
+			children = (A10000000000000000000006, );
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000005 = {
+			isa = PBXGroup;
+			children = (A10000000000000000000007, A10000000000000000000008, A10000000000000000000023, );
+			path = Services;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000006 = {
+			isa = PBXGroup;
+			children = (A10000000000000000000009, A1000000000000000000000A, A1000000000000000000000B, );
+			path = Import;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000007 = {
+			isa = PBXGroup;
+			children = (A1000000000000000000000C, A1000000000000000000000D, A1000000000000000000000E, A1000000000000000000000F, A10000000000000000000010, A10000000000000000000011, );
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000008 = {
+			isa = PBXGroup;
+			children = (A10000000000000000000012, A10000000000000000000013, A10000000000000000000024, A10000000000000000000014, A10000000000000000000015, A10000000000000000000016, A10000000000000000000017, );
+			path = QingKeWidget;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000009 = {
+			isa = PBXGroup;
+			children = (A10000000000000000000020, A10000000000000000000021, );
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000000000000000000001 = {isa = PBXNativeTarget; buildConfigurationList = F10000000000000000000003; buildPhases = (D10000000000000000000001, D10000000000000000000002, D10000000000000000000003, D10000000000000000000004, ); buildRules = (); dependencies = (E10000000000000000000003, ); name = QingKe; productName = QingKe; productReference = A10000000000000000000020; productType = "com.apple.product-type.application"; };
+		E10000000000000000000002 = {isa = PBXNativeTarget; buildConfigurationList = F10000000000000000000004; buildPhases = (D20000000000000000000001, D20000000000000000000002, D20000000000000000000003, ); buildRules = (); dependencies = (); name = QingKeWidget; productName = QingKeWidget; productReference = A10000000000000000000021; productType = "com.apple.product-type.app-extension"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F10000000000000000000001 = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2710; LastUpgradeCheck = 2710; TargetAttributes = {E10000000000000000000001 = {CreatedOnToolsVersion = 27.1; }; E10000000000000000000002 = {CreatedOnToolsVersion = 27.1; }; }; };
+			buildConfigurationList = F10000000000000000000002; compatibilityVersion = "Xcode 15.0"; developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0; knownRegions = ("zh-Hans", en, Base, ); mainGroup = C10000000000000000000001;
+			productRefGroup = C10000000000000000000009; projectDirPath = ""; projectRoot = "";
+			targets = (E10000000000000000000001, E10000000000000000000002, );
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D10000000000000000000003 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000015, ); runOnlyForDeploymentPostprocessing = 0; };
+		D20000000000000000000003 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B20000000000000000000006, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D10000000000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000001, B10000000000000000000002, B10000000000000000000003, B10000000000000000000004, B10000000000000000000005, B10000000000000000000006, B10000000000000000000007, B10000000000000000000008, B10000000000000000000009, B1000000000000000000000A, B1000000000000000000000B, B1000000000000000000000C, B1000000000000000000000D, B1000000000000000000000E, B1000000000000000000000F, B10000000000000000000010, B10000000000000000000017, B10000000000000000000018, ); runOnlyForDeploymentPostprocessing = 0; };
+		D20000000000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B20000000000000000000001, B20000000000000000000002, B20000000000000000000003, B20000000000000000000004, B20000000000000000000005, B20000000000000000000007, B20000000000000000000008, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E10000000000000000000003 = {isa = PBXTargetDependency; target = E10000000000000000000002; targetProxy = E10000000000000000000004; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F10000000000000000000011 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEBUG_INFORMATION_FORMAT = dwarf; DEVELOPMENT_TEAM = ""; ENABLE_TESTABILITY = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 26.0; LOCALIZATION_PREFERS_STRING_CATALOGS = YES; MARKETING_VERSION = 1.0.0; ONLY_ACTIVE_ARCH = YES; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_STRICT_CONCURRENCY = complete; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		F10000000000000000000012 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; DEVELOPMENT_TEAM = ""; ENABLE_NS_ASSERTIONS = NO; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 26.0; LOCALIZATION_PREFERS_STRING_CATALOGS = YES; MARKETING_VERSION = 1.0.0; SDKROOT = iphoneos; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_STRICT_CONCURRENCY = complete; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; VALIDATE_PRODUCT = YES; }; name = Release; };
+		F10000000000000000000013 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_ENTITLEMENTS = QingKe/QingKe.entitlements; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = QingKe/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "清课"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; IPHONEOS_DEPLOYMENT_TARGET = 26.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", ); PRODUCT_BUNDLE_IDENTIFIER = com.cook.qingke; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		F10000000000000000000014 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_ENTITLEMENTS = QingKe/QingKe.entitlements; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = QingKe/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "清课"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; IPHONEOS_DEPLOYMENT_TARGET = 26.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", ); PRODUCT_BUNDLE_IDENTIFIER = com.cook.qingke; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		F10000000000000000000015 = {isa = XCBuildConfiguration; buildSettings = {APPLICATION_EXTENSION_API_ONLY = YES; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground; CODE_SIGN_ENTITLEMENTS = QingKeWidget/QingKeWidget.entitlements; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = QingKeWidget/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "清课小组件"; IPHONEOS_DEPLOYMENT_TARGET = 26.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); PRODUCT_BUNDLE_IDENTIFIER = com.cook.qingke.widget; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG QINGKE_WIDGET $(inherited)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		F10000000000000000000016 = {isa = XCBuildConfiguration; buildSettings = {APPLICATION_EXTENSION_API_ONLY = YES; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground; CODE_SIGN_ENTITLEMENTS = QingKeWidget/QingKeWidget.entitlements; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = QingKeWidget/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "清课小组件"; IPHONEOS_DEPLOYMENT_TARGET = 26.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); PRODUCT_BUNDLE_IDENTIFIER = com.cook.qingke.widget; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "QINGKE_WIDGET $(inherited)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F10000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (F10000000000000000000011, F10000000000000000000012, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F10000000000000000000003 = {isa = XCConfigurationList; buildConfigurations = (F10000000000000000000013, F10000000000000000000014, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F10000000000000000000004 = {isa = XCConfigurationList; buildConfigurations = (F10000000000000000000015, F10000000000000000000016, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = F10000000000000000000001;
+}

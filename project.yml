@@ -1,0 +1,66 @@
+name: QingKe
+options:
+  bundleIdPrefix: com.cook
+  deploymentTarget: {iOS: "26.0"}
+  developmentLanguage: zh-Hans
+  xcodeVersion: "27.1"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  QingKe:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Shared
+      - path: QingKeWidget/NextCourseIntent.swift
+      - path: QingKe
+        excludes: ["**/*.entitlements", "Info.plist"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cook.qingke
+        CODE_SIGN_ENTITLEMENTS: QingKe/QingKe.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: QingKe/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: "清课"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - {target: QingKeWidget, embed: true}
+  QingKeWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Shared
+      - path: QingKeWidget
+        excludes: ["**/*.entitlements", "Info.plist"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cook.qingke.widget
+        CODE_SIGN_ENTITLEMENTS: QingKeWidget/QingKeWidget.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: QingKeWidget/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: "清课小组件"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: WidgetBackground
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "QINGKE_WIDGET $(inherited)"
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG QINGKE_WIDGET $(inherited)"

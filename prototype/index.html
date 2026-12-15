@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>清课 QingKe 原型</title><style>
+:root{--p:#eef2f7;--bg:#f5f7fb;--s:#fff;--s2:#f1f5f9;--t:#0f172a;--t2:#475569;--bd:rgba(15,23,42,.09);--ac:#2563eb;--as:rgba(37,99,235,.13);--g:rgba(255,255,255,.8)}
+[data-theme=dark]{--p:#070b14;--bg:#0b1120;--s:#151e31;--s2:#1d2a42;--t:#f1f5f9;--t2:#94a3b8;--bd:rgba(241,245,249,.1);--ac:#60a5fa;--as:rgba(96,165,250,.18);--g:rgba(22,32,52,.8)}
+*{box-sizing:border-box;margin:0;padding:0}body{font:13px/1.4 -apple-system,"PingFang SC",sans-serif;background:var(--p);color:var(--t);padding:12px}button,input{font:inherit;color:inherit}
+.f,.jb{display:flex;align-items:center}.jb{justify-content:space-between}.m{font-size:11px;color:var(--t2)}.w{max-width:960px;margin:0 auto}.bb{border-bottom:1px solid var(--bd)}
+.bt{padding:5px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--s);font-size:12px;font-weight:600;cursor:pointer}
+.g{display:grid;grid-template-columns:354px 1fr;gap:14px;align-items:start}@media(max-width:820px){.g{grid-template-columns:1fr;justify-items:center}}
+.ph{width:354px;height:704px;padding:9px;border-radius:42px;background:#0f172a;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.sc{height:100%;border-radius:34px;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column}
+.sb{height:32px;padding:7px 16px 0;font-size:11px;font-weight:600;position:relative}.is{width:82px;height:18px;border-radius:10px;background:#000;position:absolute;left:50%;top:6px;transform:translateX(-50%)}
+.bd{flex:1;overflow-y:auto;padding:8px 10px 74px}.bd.wk{padding:0 0 94px}
+.gl{background:var(--g);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--bd);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.tbw{position:absolute;left:10px;right:10px;bottom:8px;z-index:20}.tb{border-radius:22px;padding:3px;display:grid;grid-template-columns:repeat(4,1fr)}
+.tbtn{border:0;background:0;cursor:pointer;padding:5px 0;border-radius:17px;font-size:10px;font-weight:600;color:var(--t2);display:flex;flex-direction:column;align-items:center}.tbtn.on{color:var(--ac);background:var(--as)}
+.h1{font-size:19px;font-weight:800;margin-bottom:8px}.tg{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--as);color:var(--ac)}
+.cd{background:var(--s);border:1px solid var(--bd);border-radius:13px;padding:10px;margin-bottom:9px}.bp{border:0;background:var(--ac);color:#fff;padding:8px;border-radius:9px;font-weight:600;cursor:pointer;width:100%}
+.tl{display:grid;grid-template-columns:36px 1fr;gap:7px;margin-top:6px;cursor:pointer}.tc{border-radius:10px;padding:7px 9px;border:1px solid transparent}
+.w7{display:grid;grid-template-columns:22px repeat(7,1fr);gap:2px;padding:3px}.wd{text-align:center;font-size:10px;color:var(--t2)}.wd.on{color:var(--ac);font-weight:700}
+.ps{height:38px;display:grid;place-items:center;font-size:9px}.dc{position:relative;height:456px}.ln{height:38px;border-bottom:1px solid var(--bd);opacity:.4}
+.cb{position:absolute;left:0;right:0;border-radius:7px;padding:2px;border:1px solid transparent;cursor:pointer;overflow:hidden;text-align:left;font-size:9px;line-height:1.15}
+.wfw{position:absolute;left:0;right:0;bottom:58px;z-index:18;display:flex;justify-content:center;pointer-events:none}.wp{pointer-events:auto;border-radius:99px;padding:2px 6px}.wp button{border:0;background:0;cursor:pointer;padding:3px 7px;font-weight:700}
+.fi{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:6px;margin:6px 0 8px}.ri{padding:6px 0;border-bottom:1px solid var(--bd)}.ri:last-child{border-bottom:0}
+.sbg{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:30;display:none;align-items:flex-end}.sbg.on{display:flex}.sh{width:100%;background:var(--s);border-radius:18px 18px 0 0;padding:12px 14px 16px}
+.wg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.wc{background:var(--bg);border:1px solid var(--bd);border-radius:15px;padding:9px;display:flex;flex-direction:column}
+.ws{width:138px;height:138px;justify-content:space-between}.wm,.wl{width:286px}.wm{height:138px}.wr{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:7px;margin-bottom:4px}
+.ls{margin-top:8px;border-radius:15px;padding:12px;color:#f8fafc;background:linear-gradient(155deg,#0f172a,#1e3a8a 55%,#0c4a6e)}.lsc{font-size:34px;font-weight:700;text-align:center;margin:2px 0 8px}
+.lsci{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;text-align:center;font-size:10px}
+.lsre{min-width:158px;padding:6px 9px;border-radius:12px;background:rgba(255,255,255,.14)}
+</style></head><body><div class="w">
+<header class="jb" style="margin-bottom:10px"><div><strong>清课 QingKe · iOS 26 原型</strong><div class="m">中国民航飞行学院天府校区示例课表（标注示例）</div></div><button class="bt" id="th">深色模式</button></header>
+<main class="g">
+<section class="ph"><div class="sc">
+  <div class="sb jb"><span>08:05</span><div class="is"></div><span>5G 92%</span></div>
+  <div class="bd" id="bd"></div>
+  <div class="wfw" id="wfw" style="display:none"><div class="wp gl f"><button id="pw">‹</button><button id="cw"></button><button id="nw">›</button></div></div>
+  <div class="tbw"><nav class="tb gl">
+    <button class="tbtn on" data-t="today">☀<span>今日</span></button>
+    <button class="tbtn" data-t="week">▦<span>课表</span></button>
+    <button class="tbtn" data-t="import">⇩<span>导入</span></button>
+    <button class="tbtn" data-t="settings">⚙<span>设置</span></button>
+  </nav></div>
+  <div class="sbg" id="sbg"><div class="sh" id="sh"></div></div>
+</div></section>
+<section>
+  <div class="cd"><strong>桌面小组件（小 / 中 / 大）</strong><div class="wg" id="hw"></div></div>
+  <div class="cd"><strong>锁屏小组件（Inline / Circular / Rectangular）</strong><div class="ls" id="lw"></div></div>
+</section>
+</main></div><script>
+const P=["08:20","09:15","10:20","11:15","14:00","14:55","16:00","16:55","19:00","19:55","20:50","21:45"],D=["","周一","周二","周三","周四","周五","周六","周日"];
+const SMP=[[1,"飞行原理","张建国","天府教A-302","#2563eb",1,1,2,1,16,"all"],[2,"大学英语","李明月","天府教B-205","#0d9488",1,5,6,1,16,"all"],[3,"航空气象","陈志远","天府教A-410","#0284c7",2,3,4,1,16,"all"],[4,"高等数学","王素琴","天府教C-108","#4f46e5",2,5,6,1,18,"all"],[5,"空中交通管理","周航","模拟楼-201","#7c3aed",3,1,2,1,16,"all"],[6,"民航法规","刘思齐","天府教B-312","#d97706",3,7,8,1,15,"odd"],[7,"飞机结构系统","赵卫东","实训楼-104","#ea580c",4,1,3,1,16,"all"],[8,"飞行性能计划","吴启明","天府教A-208","#e11d48",5,5,6,2,16,"even"]].map(a=>({id:a[0],n:a[1],t:a[2],r:a[3],c:a[4],w:a[5],sp:a[6],ep:a[7],sw:a[8],ew:a[9],p:a[10],s:1}));
+const S={tab:"today",cw:5,dw:5,list:SMP.map(x=>({...x}))},$=i=>document.getElementById(i),dk=()=>document.documentElement.dataset.theme==="dark";
+const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]},rg=(h,a)=>`rgba(${rgb(h)},${a})`,bg=h=>rg(h,dk()?.25:.13),bd=h=>rg(h,dk()?.45:.28),ac=h=>`rgb(${rgb(h).map(v=>Math.round(dk()?v+(255-v)*.45:v*.74))})`;
+const hw=(c,w)=>w>=c.sw&&w<=c.ew&&(c.p==="all"||(c.p==="odd"?w%2===1:w%2===0)),dl=(d,w)=>S.list.filter(c=>c.w===d&&hw(c,w)).sort((a,b)=>a.sp-b.sp);
+function go(){
+  const b=$("bd");b.classList.toggle("wk",S.tab==="week");$("wfw").style.display=S.tab==="week"?"flex":"none";
+  document.querySelectorAll(".tbtn").forEach(x=>x.classList.toggle("on",x.dataset.t===S.tab));
+  const tl=dl(1,S.cw),n=tl[0]||S.list[0];
+  if(S.tab==="today"){
+    let h=`<div class="jb"><div class="h1">今日</div><span class="tg">第${S.cw}周·周一</span></div>`;
+    if(S.list.some(c=>c.s))h+=`<div class="cd jb"><span><b>示例课表</b> <i class="m">可清空</i></span><button class="bt" onclick="cs()">清空</button></div>`;
+    if(!S.list.length)h+=`<div class="cd"><button class="bp" onclick="rs()">恢复示例</button></div>`;
+    else{
+      if(n)h+=`<div class="cd" style="border-left:4px solid ${ac(n.c)};cursor:pointer" onclick="oc(${n.id})"><div class="jb"><span class="tg" style="background:${bg(n.c)};color:${ac(n.c)}">下一节课</span><b style="color:${ac(n.c)}">还有15分</b></div><div style="font-size:17px;font-weight:800;margin:4px 0">${n.n}</div><div class="m">${n.r}·${n.t}·第${n.sp}-${n.ep}节(${P[n.sp-1]})</div></div>`;
+      h+=`<b>今日时间线</b>`+tl.map(c=>`<div class="tl" onclick="oc(${c.id})"><div class="m" style="text-align:right"><b>${P[c.sp-1]}</b><br>${c.sp}-${c.ep}节</div><div class="tc" style="background:${bg(c.c)};border-color:${bd(c.c)}"><b>${c.n}</b><div class="m">${c.r}·${c.t}</div></div></div>`).join("");
+    }
+    b.innerHTML=h;
+  }else if(S.tab==="week"){
+    const w=S.dw,wl=S.list.filter(c=>hw(c,w));$("cw").innerHTML=`第${w}周 <span class="tg">${w===S.cw?"本周":"回本周"}</span>`;
+    let cols="";for(let d=1;d<=7;d++){cols+=`<div class="dc">${P.map(()=>`<div class="ln"></div>`).join("")}${wl.filter(c=>c.w===d).map(c=>`<button class="cb" onclick="oc(${c.id})" style="top:${(c.sp-1)*38+2}px;height:${(c.ep-c.sp+1)*38-4}px;background:${bg(c.c)};border-color:${bd(c.c)}"><b>${c.n}</b><div class="m" style="font-size:8px">${c.r}${c.p!=="all"?"·"+(c.p==="odd"?"单":"双"):""}</div></button>`).join("")}</div>`}
+    b.innerHTML=`<div class="jb bb" style="padding:5px 9px;background:var(--s)"><b>第${w}周</b><span class="m">切5/6周验单双周</span></div><div class="w7 bb" style="background:var(--s2)"><div class="wd">月</div>${[1,2,3,4,5,6,7].map(d=>`<div class="wd ${w===S.cw&&d===1?'on':''}">${D[d]}</div>`).join("")}</div><div class="w7"><div>${P.map((t,i)=>`<div class="ps"><b>${i+1}</b><span class="m" style="font-size:7px">${t}</span></div>`).join("")}</div>${cols}</div>`;
+  }else if(S.tab==="import"){
+    b.innerHTML=`<div class="h1">导入</div><div class="cd"><b>教务网页导入</b><p class="m">WKWebView 登录后点「抓取课表」，识别正方/强智/青果/通用。</p><input class="fi" value="jw.cafuc-demo.edu.cn/jwglxt/kbcx"><button class="bp" onclick="sim()">模拟抓取并预览确认</button></div><div class="cd"><b>粘贴 / 文件(.ics/.csv/.txt)</b><p class="m">先预览确认再写入本地课表。</p></div>`;
+  }else{
+    const has=S.list.some(c=>c.s);
+    b.innerHTML=`<div class="h1">设置</div><div class="cd"><div class="ri jb"><span>当前周次</span><span class="tg">第${S.cw}/18周</span></div><div class="ri jb"><span>每日节次</span><span class="m">12节(08:20-22:30)</span></div><div class="ri jb"><span>上课提醒</span><span class="m">提前15分(14天内)</span></div><div class="ri jb"><span>示例数据</span><button class="bt" onclick="${has?'cs()':'rs()'}">${has?'清空':'恢复'}</button></div></div>`;
+  }
+  const tm=dl(2,S.cw),wl=S.list.filter(c=>hw(c,S.cw));
+  const sm=n?`<div class="jb m"><span>●下节</span><span>第${S.cw}周</span></div><div><b>${n.n}</b><div class="m">${n.r}</div></div><div class="jb m" style="background:${bg(n.c)};padding:3px 6px;border-radius:7px;font-weight:700"><span>${P[n.sp-1]}</span><span style="color:${ac(n.c)}">15分后</span></div>`:`<div class="m" style="margin:auto">无课</div>`;
+  const mr=tl.slice(0,3).map(c=>`<div class="wr" style="background:${bg(c.c)}"><span style="width:3px;height:18px;border-radius:3px;background:${ac(c.c)}"></span><div style="flex:1"><b>${c.n}</b><div class="m">${c.sp}-${c.ep}节·${c.r}</div></div><span class="m">${P[c.sp-1]}</span></div>`).join("")||`<div class="m" style="margin:auto">今日无课</div>`;
+  $("hw").innerHTML=`<div class="wc ws">${sm}</div><div class="wc wm"><div class="jb m"><span>今日课表</span><span>${tl.length}门</span></div>${mr}</div><div class="wc wl"><div class="jb"><b>今日与明日</b><span class="m">第${S.cw}周</span></div>${mr}<div class="m" style="border-top:1px solid var(--bd);padding-top:4px">明日：${tm.map(c=>c.n).join("、")||"无课"}</div><div class="f" style="gap:2px;margin-top:4px;text-align:center">${[1,2,3,4,5,6,7].map(d=>`<div style="flex:1;padding:2px;border-radius:5px;background:${d===1?'var(--as)':''}" class="m">${D[d].slice(1)}<br><b style="color:var(--t)">${wl.filter(c=>c.w===d).length}</b></div>`).join("")}</div></div>`;
+  $("lw").innerHTML=`<div style="text-align:center;font-size:11px;font-weight:600">${n?`${P[n.sp-1]} ${n.n} · ${n.r}`:"近期无课"}</div><div class="lsc">08:05</div><div class="f" style="justify-content:center;gap:10px"><div class="lsci"><b>${n?P[n.sp-1]:"无课"}<br>${n?n.n.slice(0,3):"清课"}</b></div><div class="lsre"><div class="m" style="color:#e2e8f0">${n?`${P[n.sp-1]}·第${n.sp}-${n.ep}节`:`第${S.cw}周`}</div><b>${n?n.n:"无课"}</b><div class="m" style="color:#cbd5e1">${n?`${n.r}·${n.t}`:"休息"}</div></div></div>`;
+}
+const os=h=>{$("sh").innerHTML=h;$("sbg").classList.add("on")},cl=()=>$("sbg").classList.remove("on");
+window.oc=id=>{const c=S.list.find(x=>x.id===id);if(c)os(`<b>${c.n}</b><div class="m">${D[c.w]} 第${c.sp}-${c.ep}节 · ${c.sw}-${c.ew}周 · ${c.r} · ${c.t}</div><div class="f" style="gap:8px;margin-top:10px"><button class="bt" style="flex:1" onclick="cl()">关闭</button><button class="bt" style="flex:1;color:#e11d48" onclick="dc(${c.id})">删除</button></div>`)};
+window.dc=id=>{S.list=S.list.filter(x=>x.id!==id);cl();go()};window.cs=()=>{S.list=S.list.filter(x=>!x.s);go()};window.rs=()=>{S.list=SMP.map(x=>({...x}));go()};
+window.sim=()=>os(`<b>预览确认（正方·99%）</b><div class="ri">航空安全概论 · 周三 7-8节 · 2-16周(双)</div><div class="f" style="gap:8px;margin-top:9px"><button class="bt" style="flex:1" onclick="cl()">取消</button><button class="bp" style="flex:2" onclick="ci()">确认写入</button></div>`);
+window.ci=()=>{S.list.push({id:Date.now(),n:"航空安全概论",t:"郑凯",r:"天府教B-312",w:3,sp:7,ep:8,sw:2,ew:16,p:"even",c:"#0d9488",s:0});cl();S.tab="week";go()};
+document.querySelectorAll(".tbtn").forEach(x=>x.onclick=()=>{S.tab=x.dataset.t;go()});
+$("pw").onclick=()=>{if(S.dw>1){S.dw--;go()}};$("nw").onclick=()=>{if(S.dw<18){S.dw++;go()}};$("cw").onclick=()=>{S.dw=S.cw;go()};
+$("sbg").onclick=e=>{if(e.target.id==="sbg")cl()};
+$("th").onclick=()=>{const n=dk()?"light":"dark";document.documentElement.dataset.theme=n;$("th").textContent=n==="dark"?"浅色模式":"深色模式";go()};
+go();</script></body></html>
