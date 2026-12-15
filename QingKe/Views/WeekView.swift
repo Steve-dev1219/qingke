@@ -23,14 +23,19 @@ struct WeekView: View {
     private var all: [CourseDTO] { records.map { $0.toDTO() } }
     private var curWeek: Int { store.config.currentWeek() }
     private var days: [Int] { showWeekend ? [1,2,3,4,5,6,7] : [1,2,3,4,5] }
-    private var weekCourses: [CourseDTO] { ScheduleQuery.courses(from: all, inWeek: week) }
+    private func weekCourses(_ w: Int) -> [CourseDTO] { ScheduleQuery.courses(from: all, inWeek: w) }
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                headerRow; Divider()
-                ScrollView(.vertical) { grid.padding(.top, 5).padding(.bottom, 84) }
+            TabView(selection: $week) {
+                ForEach(1...max(1, store.config.totalWeeks), id: \.self) { w in
+                    VStack(spacing: 0) {
+                        headerRow(for: w); Divider()
+                        ScrollView(.vertical) { grid(for: w).padding(.top, 5).padding(.bottom, 84) }
+                    }.tag(w)
+                }
             }
+            .tabViewStyle(.page(indexDisplayMode: .never))
             .background(Color(.systemBackground))
             .navigationTitle("第 \(week) 周").navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -55,8 +60,8 @@ struct WeekView: View {
         }
     }
 
-    private var headerRow: some View {
-        let dates = store.config.weekDates(for: week), cal = Calendar.qingKe
+    private func headerRow(for w: Int) -> some View {
+        let dates = store.config.weekDates(for: w), cal = Calendar.qingKe
         return HStack(spacing: 3) {
             Text(dates.first.map { "\(cal.component(.month, from: $0))月" } ?? "").font(.caption2.weight(.semibold)).foregroundStyle(.secondary).frame(width: colW)
             ForEach(days, id: \.self) { wd in
@@ -70,7 +75,7 @@ struct WeekView: View {
         }.padding(.horizontal, 5).background(Color(.secondarySystemBackground).opacity(0.6))
     }
 
-    private var grid: some View {
+    private func grid(for w: Int) -> some View {
         let ps = store.config.periods, h = CGFloat(ps.count) * rowH
         return HStack(alignment: .top, spacing: 3) {
             VStack(spacing: 0) {
@@ -84,7 +89,7 @@ struct WeekView: View {
             ForEach(days, id: \.self) { wd in
                 ZStack(alignment: .top) {
                     VStack(spacing: 0) { ForEach(ps) { _ in VStack(spacing: 0) { Spacer(); Divider().opacity(0.28) }.frame(height: rowH) } }
-                    ForEach(weekCourses.filter { $0.weekday == wd }) { cell($0) }
+                    ForEach(weekCourses(w).filter { $0.weekday == wd }) { cell($0) }
                 }.frame(maxWidth: .infinity).frame(height: h)
             }
         }.padding(.horizontal, 5)

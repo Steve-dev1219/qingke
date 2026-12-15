@@ -69,6 +69,35 @@ enum ScheduleParsers: Sendable {
         return .init(courses: dedup(out), detection: det, warnings: warns, rawExtractedText: "正方接口返回 \(kbList.count) 条上课安排")
     }
 
+    /// 结构化 DOM 表格解析（JS 直抓单元格，绕开 HTML 正则的脆弱性）
+    static func parseStructuredDOM(_ json: String) throws -> ScheduleParseResult {
+        guard let data = json.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw ScheduleParseError.invalidFormat("DOM 数据损坏")
+        }
+        let diag = obj["diag"] as? String ?? ""
+        let rawTables = obj["tables"] as? [[[[String: Any]]]] ?? []
+        var warns: [String] = []
+        let tables: [[[Cell]]] = rawTables.map { rows in rows.map { row in row.map { c in
+            let pend = (c["pend"] as? Int ?? 0) == 1
+            return Cell(text: (pend ? "@@PENDING@@\n" : "") + (c["t"] as? String ?? ""),
+                        rs: c["rs"] as? Int ?? 1, cs: c["cs"] as? Int ?? 1)
+        } } }
+        for (tbl, sc) in tables.map({ ($0, score($0)) }).sorted(by: { $0.1 > $1.1 }) where sc > 0 {
+            let parsed = parseGrid(tbl, warns: &warns)
+            if !parsed.isEmpty {
+                return .init(courses: dedup(parsed),
+                             detection: .init(system: .zhengfang, confidence: 0.9, matchedSignals: ["DOM表格"]),
+                             warnings: warns, rawExtractedText: diag)
+            }
+        }
+        // 兜底：把所有单元格文本拼起来走文本解析
+        let flat = tables.flatMap { $0.flatMap { $0.map(\.text) } }.joined(separator: "\n")
+        if let fb = try? parsePlainText(flat), !fb.courses.isEmpty { return fb }
+        throw ScheduleParseError.noScheduleFound(rawText: diag + "\n---\n" + String(flat.prefix(800)),
+                                                hint: "已抓到页面但未识别课程结构，请把下方诊断信息截图发给开发者")
+    }
+
     static func parseTextOrStructured(_ input: String, config: SemesterConfig) throws -> ScheduleParseResult {
         let t = trim(input); guard !t.isEmpty else { throw ScheduleParseError.emptyInput }
         if t.localizedCaseInsensitiveContains("<table") || t.localizedCaseInsensitiveContains("<html") { return try parseHTML(t) }

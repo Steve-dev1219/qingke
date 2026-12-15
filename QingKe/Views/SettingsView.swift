@@ -22,6 +22,7 @@ struct SettingsView: View {
     @State private var auth: UNAuthorizationStatus = .notDetermined
     @State private var confirmClear = false
     @State private var isReady = false
+    @AppStorage("qingke.appearance") private var appearance = "system"
 
     private var all: [CourseDTO] { records.map { $0.toDTO() } }
     private var exportItem: ScheduleJSONExport { .init(data: Data(SharedStore.encodeExportJSON(courses: all, config: store.config).utf8)) }
@@ -29,6 +30,13 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section("外观") {
+                    Picker("主题", selection: $appearance) {
+                        Text("跟随系统").tag("system")
+                        Text("浅色").tag("light")
+                        Text("深色").tag("dark")
+                    }.pickerStyle(.segmented)
+                }
                 Section("学期") {
                     TextField("学期名", text: $name).onSubmit(commit)
                     DatePicker("开学日期(第1周周一)", selection: $startDate, displayedComponents: .date).onChange(of: startDate) { _, _ in if isReady { commit() } }

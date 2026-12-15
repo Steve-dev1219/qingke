@@ -45,6 +45,7 @@ struct ImportView: View {
                 WebImportSheet(initialURL: urlText) { payload, url in
                     runParse(queue: true) {
                         if payload.hasPrefix("QKZFJSON:") { return try ScheduleParsers.parseZhengFangJSON(String(payload.dropFirst(9))) }
+                        if payload.hasPrefix("QKDOM:") { return try ScheduleParsers.parseStructuredDOM(String(payload.dropFirst(6))) }
                         return try ScheduleParsers.parseHTML(String(payload.dropFirst(payload.hasPrefix("QKHTML:") ? 7 : 0)), urlString: url)
                     }
                     showWeb = false

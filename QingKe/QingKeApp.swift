@@ -4,6 +4,7 @@ import SwiftUI
 @main
 struct QingKeApp: App {
     @State private var store = ScheduleStore()
+    @AppStorage("qingke.appearance") private var appearance = "system"
     private let modelContainer: ModelContainer?
 
     init() {
@@ -18,7 +19,7 @@ struct QingKeApp: App {
     var body: some Scene {
         WindowGroup {
             if let modelContainer {
-                ContentView().environment(store).modelContainer(modelContainer)
+                ContentView().environment(store).modelContainer(modelContainer).preferredColorScheme(appearance == "dark" ? .dark : (appearance == "light" ? .light : nil))
             } else {
                 ContentUnavailableView("数据初始化失败", systemImage: "exclamationmark.triangle",
                     description: Text("无法打开本地数据库，请重启 App；若仍失败，请在系统设置中检查存储空间。"))
