@@ -10,7 +10,7 @@ struct QingKeApp: App {
         let schema = Schema([CourseRecord.self])
         // 依次尝试：App Group 共享容器 → 本地容器 → 内存容器；全部失败则显示错误页，绝不崩溃
         modelContainer =
-            (try? ModelContainer(for: schema, configurations: [ModelConfiguration("QingKe", schema: schema, groupContainer: .identifier(SharedStore.appGroupID))]))
+            (SharedStore.isAppGroupAvailable ? (try? ModelContainer(for: schema, configurations: [ModelConfiguration("QingKe", schema: schema, groupContainer: .identifier(SharedStore.appGroupID))])) : nil)
             ?? (try? ModelContainer(for: schema, configurations: [ModelConfiguration("QingKeLocal", schema: schema)]))
             ?? (try? ModelContainer(for: schema, configurations: [ModelConfiguration("QingKeMemory", schema: schema, isStoredInMemoryOnly: true)]))
     }
