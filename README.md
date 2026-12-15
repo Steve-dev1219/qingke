@@ -1,6 +1,6 @@
 # 清课 QingKe
 
-原生无广告 iOS 课程表（Swift 6 / Xcode 27.1 / iOS 26.0+），内置可清空的民航示例课表。基于 SwiftUI Scene、SwiftData、WidgetKit、App Intents、ActivityKit（灵动岛 Live Activity），Liquid Glass 仅用于浮动功能层。
+原生无广告 iOS 课程表（Swift 6 / Xcode 27.1 / iOS 27.0+），内置可清空的民航示例课表。基于 SwiftUI Scene、SwiftData、WidgetKit、App Intents、ActivityKit（灵动岛 Live Activity），Liquid Glass 仅用于浮动功能层。
 
 ## 工程结构
 - `QingKe.xcodeproj` & `project.yml`（XcodeGen 兜底）：`QingKe` + 嵌入 `QingKeWidget`，共享 `Shared/` 与 `NextCourseIntent.swift`。
@@ -12,7 +12,7 @@
 ## Mac 打开与真机安装
 1. Xcode 27.1 打开 `QingKe.xcodeproj`（或 `xcodegen generate`），在 `AppIcon.appiconset` 补 1024×1024 PNG。
 2. 两 target 在 Signing & Capabilities 选个人 Team，改 Bundle ID（`com.<you>.qingke` / `.widget`），同步改两份 entitlements 与 `Shared/SharedStore.swift` 的 `appGroupID` 为 `group.com.<you>.qingke`。
-3. iPhone（iOS 26.0+）开 **隐私与安全性 › 开发者模式**，`⌘R` 安装后到 **VPN 与设备管理** 信任证书。**免费 Apple ID 签名有效期 7 天**（重装保数据，上限 3 个 App）；付费开发者（$99/年）为 1 年。
+3. iPhone（iOS 27.0+）开 **隐私与安全性 › 开发者模式**，`⌘R` 安装后到 **VPN 与设备管理** 信任证书。**免费 Apple ID 签名有效期 7 天**（重装保数据，上限 3 个 App）；付费开发者（$99/年）为 1 年。
 
 ## 教务导入与 Fixtures 验证
 - 「导入」已预置中飞院教务入口（正方，经 WebVPN：`jwpt-cafuc-edu-cn-s.vpn.cafuc.edu.cn:8118/kbcx/xskbcx_cxXskbcxIndex.html?gnmkdm=N2151`；校内网可换原站 `jwpt.cafuc.edu.cn`）。登录进个人课表查询页、选好学年学期后点 **「抓取课表」**，识别整个页面：优先同源请求正方 JSON 接口（`xskbcx_cxXsKb.html` 的 `kbList`）拿全量课程，失败自动降级抓整个 DOM 表格（含跨行课程格；红色斜体待筛选课程单独标记、默认不导入），再不行可用页面「输出PDF」后文件导入 PDF。预览确认后写入。凭据仅走 WebView Cookie，不落盘，可随时「清会话」。
