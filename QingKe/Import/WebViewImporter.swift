@@ -65,14 +65,23 @@ final class WebViewImportController {
         if (!xqmSet.size) { xqmSet.add('3'); xqmSet.add('12'); }
         // 接口地址候选：相对当前目录 / WebVPN 前缀下绝对路径 / 页面脚本里出现的地址
         const dir = location.pathname.replace(/[^/]*$/, '');
-        const eps = new Set([
-          dir + 'xskbcx_cxXsKb.html?gnmkdm=N2151',
-          'xskbcx_cxXsKb.html?gnmkdm=N2151',
-          dir.replace(/kbcx\/$/, '') + 'kbcx/xskbcx_cxXsKb.html?gnmkdm=N2151'
-        ]);
+        const names = ['xskbcx_cxXsgrkb.html', 'xskbcx_cxXsKb.html'];
+        const eps = new Set();
+        for (const n of names) {
+          eps.add(dir + n + '?gnmkdm=N2151');
+          eps.add(n + '?gnmkdm=N2151');
+          eps.add(dir.replace(/kbcx\/$/, '') + 'kbcx/' + n + '?gnmkdm=N2151');
+        }
+        // 页面自己请求过的真实接口地址优先
+        try { performance.getEntriesByType('resource').forEach(e => {
+          if (/xskbcx_cxXs\w*\.html/.test(e.name)) eps.add(e.name);
+        }); } catch (e) {}
+        // 收集隐藏域（csrftoken/su 等）
+        const hidden = {};
+        document.querySelectorAll('input[type=hidden]').forEach(i => { if (i.name) hidden[i.name] = i.value; });
         for (const xnm of xnmSet) for (const xqm of xqmSet) for (const ep of eps) {
           try {
-            const body = new URLSearchParams({xnm, xqm, kzlx: 'ck'});
+            const body = new URLSearchParams({xnm, xqm, kzlx: 'ck', ...hidden});
             const resp = await fetch(ep, {method: 'POST', credentials: 'include',
               headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest'},
               body: body.toString()});
@@ -82,12 +91,20 @@ final class WebViewImportController {
           } catch (e) { diag.push(`POST ${ep} err=${e.message}`); }
         }
         // 结构化 DOM：所有表格的单元格文本/跨度/待筛选标记
-        function cellText(el) {
+        function blockText(el) {
           const clone = el.cloneNode(true);
           clone.querySelectorAll('script,style').forEach(n => n.remove());
           clone.querySelectorAll('br').forEach(n => n.replaceWith('\n'));
           clone.querySelectorAll('div,p,li').forEach(n => n.append('\n'));
           return (clone.innerText || clone.textContent || '').split('\n').map(x => x.trim()).filter(Boolean).join('\n');
+        }
+        function cellText(el) {
+          const blocks = el.querySelectorAll('.timetable_con');
+          if (blocks.length) return [...blocks].map(b => {
+            const st = (b.getAttribute('style') || '') + ' ' + [...b.querySelectorAll('*')].map(n => n.getAttribute('style') || '').join(' ');
+            return (/red|italic/i.test(st) ? '@@PENDING@@\n' : '') + blockText(b);
+          }).join('\n@@QK@@\n');
+          return blockText(el);
         }
         function tablesOf(doc) {
           return [...doc.querySelectorAll('table')].map(tb => [...tb.rows].map(tr =>
