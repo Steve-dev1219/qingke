@@ -40,7 +40,7 @@ final class WebViewImportController {
         _ = try? await webView.evaluateJavaScript("window.scrollTo(0, document.body.scrollHeight)")
         try? await Task.sleep(for: .milliseconds(600))
         _ = try? await webView.evaluateJavaScript("window.scrollTo(0, 0)")
-        let js = """
+        let js = #"""
         const diag = [];
         const href = location.href;
         diag.push('url=' + location.origin + location.pathname);
@@ -121,7 +121,7 @@ final class WebViewImportController {
         diag.push('tables=' + tables.length + ' rows=' + tables.map(t => t.length).join(','));
         const payload = JSON.stringify({tables, diag: diag.join('\n')});
         return 'QKDOM:' + payload;
-        """
+        """#
         guard let out = try await webView.callAsyncJavaScript(js, arguments: [:], in: nil, contentWorld: .page) as? String,
               out.count > 8 else { throw ScheduleParseError.emptyInput }
         return out
