@@ -22,7 +22,7 @@ struct NextCourseIntent: AppIntent {
 #if !QINGKE_WIDGET
 struct QingKeAppShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
-        [AppShortcut(intent: NextCourseIntent(), phrases: ["用\(.applicationName)查下一节课", "在\(.applicationName)查看下节课"], shortTitle: "下一节课", systemImageName: "calendar.badge.clock")]
+        AppShortcut(intent: NextCourseIntent(), phrases: ["用\(.applicationName)查下一节课", "在\(.applicationName)查看下节课"], shortTitle: "下一节课", systemImageName: "calendar.badge.clock")
     }
 }
 #endif

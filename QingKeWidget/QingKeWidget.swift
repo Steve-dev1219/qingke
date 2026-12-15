@@ -61,6 +61,7 @@ struct QingKeWidgetEntryView: View {
             case .accessoryCircular: circView
             case .accessoryInline: inlineView
             @unknown default: smallView
+            default: smallView
             }
         }.widgetURL(family == .systemSmall ? (entry.next.flatMap { URL(string: "qingke://course/\($0.course.id.uuidString)") } ?? URL(string: "qingke://today")) : URL(string: "qingke://today"))
     }
