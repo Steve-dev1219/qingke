@@ -164,7 +164,7 @@ struct WeekPageView: View, Equatable {
     let onSelect: (CourseDTO) -> Void
     let onTapEmpty: (Int, Int, Int) -> Void
 
-    static func == (a: WeekPageView, b: WeekPageView) -> Bool {
+    nonisolated static func == (a: WeekPageView, b: WeekPageView) -> Bool {
         a.week == b.week && a.isCurrentWeek == b.isCurrentWeek && a.days == b.days
             && a.dates == b.dates && a.coursesByDay == b.coursesByDay && a.periods == b.periods
             && a.rowH == b.rowH && a.colW == b.colW && a.cardOpacity == b.cardOpacity

@@ -4,7 +4,7 @@ import UserNotifications
 
 /// 课前通知点击 / 快捷按钮：进前台后立刻为下一节课开启灵动岛
 final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
-    static let shared = NotificationDelegate()
+    @MainActor static let shared = NotificationDelegate()
     var onStartLive: (() -> Void)?
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         await MainActor.run { onStartLive?() }
