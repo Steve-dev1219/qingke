@@ -65,12 +65,30 @@ struct SettingsView: View {
                         get: { store.config.autoLiveActivityEnabled ?? true },
                         set: { v in var c = store.config; c.autoLiveActivityEnabled = v; store.config = c; Task { await store.syncAll(from: modelContext) } }
                     ))
-                    Picker("提前开启窗口", selection: Binding(
-                        get: { store.config.liveActivityWindowHours ?? 4 },
-                        set: { v in var c = store.config; c.liveActivityWindowHours = v; store.config = c; Task { await store.syncAll(from: modelContext) } }
-                    )) { ForEach([2, 4, 6], id: \.self) { Text("开课前 \($0) 小时内").tag($0) } }
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack {
+                            Text("提前开启")
+                            Spacer()
+                            Text(windowText(store.config.effectiveLiveWindowMinutes)).foregroundStyle(.secondary).monospacedDigit()
+                        }
+                        Slider(value: Binding(
+                            get: { Double(store.config.effectiveLiveWindowMinutes) },
+                            set: { v in var c = store.config; c.liveActivityWindowMinutes = Int(v); c.liveActivityWindowHours = nil; store.config = c }
+                        ), in: 15...240, step: 15) { editing in
+                            if !editing { Task { await store.syncAll(from: modelContext) } }
+                        }
+                        HStack(spacing: 8) {
+                            ForEach([30, 60, 120, 240], id: \.self) { m in
+                                Button(windowText(m)) {
+                                    var c = store.config; c.liveActivityWindowMinutes = m; c.liveActivityWindowHours = nil
+                                    store.config = c; Task { await store.syncAll(from: modelContext) }
+                                }
+                                .font(.caption.weight(.medium)).buttonStyle(.bordered).controlSize(.small)
+                            }
+                        }
+                    }
                 } header: { Text("实时活动") } footer: {
-                    Text("受 iOS 系统限制，打开 App 时会自动为窗口内的课程开启锁屏与灵动岛倒计时；点击课前提醒通知也可一键开启。")
+                    Text("受 iOS 系统限制，打开 App 时会自动为提前窗口内（最长 4 小时）的课程开启锁屏与灵动岛倒计时；点击课前提醒通知也可一键开启。")
                 }
 
                 Section("节次时间") {
@@ -105,6 +123,10 @@ struct SettingsView: View {
                 Button("取消", role: .cancel) {}
             }
         }
+    }
+
+    private func windowText(_ m: Int) -> String {
+        m < 60 ? "\(m) 分钟" : (m % 60 == 0 ? "\(m / 60) 小时" : "\(m / 60) 小时 \(m % 60) 分")
     }
 
     private func commit() {

@@ -19,6 +19,7 @@ final class CourseRecord {
     var note: String
     var isSample: Bool
     var statusRaw: String = CourseStatus.enrolled.rawValue
+    var customWeeksRaw: String = ""
     var createdAt: Date
 
     init(dto: CourseDTO) {
@@ -26,6 +27,7 @@ final class CourseRecord {
         weekday = dto.weekday; startPeriod = dto.startPeriod; endPeriod = dto.endPeriod
         startWeek = dto.startWeek; endWeek = dto.endWeek; weekParityRaw = dto.weekParity.rawValue
         note = dto.note; isSample = dto.isSample; statusRaw = dto.status.rawValue; createdAt = .now
+        customWeeksRaw = dto.customWeeks?.map(String.init).joined(separator: ",") ?? ""
     }
 
     func apply(dto: CourseDTO) {
@@ -33,12 +35,14 @@ final class CourseRecord {
         weekday = dto.weekday; startPeriod = dto.startPeriod; endPeriod = dto.endPeriod
         startWeek = dto.startWeek; endWeek = dto.endWeek; weekParityRaw = dto.weekParity.rawValue
         note = dto.note; isSample = dto.isSample; statusRaw = dto.status.rawValue
+        customWeeksRaw = dto.customWeeks?.map(String.init).joined(separator: ",") ?? ""
     }
 
     func toDTO() -> CourseDTO {
         .init(id: id, name: name, teacher: teacher, room: room, colorHex: colorHex, weekday: weekday,
               startPeriod: startPeriod, endPeriod: endPeriod, startWeek: startWeek, endWeek: endWeek,
-              weekParity: WeekParity(rawValue: weekParityRaw) ?? .all, note: note, isSample: isSample, status: CourseStatus(rawValue: statusRaw) ?? .enrolled)
+              weekParity: WeekParity(rawValue: weekParityRaw) ?? .all, note: note, isSample: isSample, status: CourseStatus(rawValue: statusRaw) ?? .enrolled,
+              customWeeks: customWeeksRaw.isEmpty ? nil : customWeeksRaw.split(separator: ",").compactMap { Int($0) })
     }
 }
 

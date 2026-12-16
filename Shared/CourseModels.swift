@@ -45,22 +45,43 @@ struct CourseDTO: Codable, Hashable, Sendable, Identifiable {
     var note: String
     var isSample: Bool
     var status: CourseStatus = .enrolled
+    var customWeeks: [Int]?
 
     init(
         id: UUID = UUID(), name: String, teacher: String = "", room: String = "",
         colorHex: String = CoursePalette.defaultHex, weekday: Int, startPeriod: Int, endPeriod: Int,
-        startWeek: Int = 1, endWeek: Int = 16, weekParity: WeekParity = .all, note: String = "", isSample: Bool = false, status: CourseStatus = .enrolled
+        startWeek: Int = 1, endWeek: Int = 16, weekParity: WeekParity = .all, note: String = "", isSample: Bool = false, status: CourseStatus = .enrolled,
+        customWeeks: [Int]? = nil
     ) {
         self.id = id; self.name = name; self.teacher = teacher; self.room = room; self.colorHex = colorHex
         self.weekday = min(max(weekday, 1), 7)
         self.startPeriod = min(max(startPeriod, 1), 20); self.endPeriod = min(max(endPeriod, self.startPeriod), 20)
         self.startWeek = max(startWeek, 1); self.endWeek = max(endWeek, self.startWeek)
         self.weekParity = weekParity; self.note = note; self.isSample = isSample; self.status = status
+        if let cw = customWeeks, !cw.isEmpty {
+            let sorted = Array(Set(cw.filter { $0 >= 1 })).sorted()
+            self.customWeeks = sorted.isEmpty ? nil : sorted
+            if let lo = sorted.first, let hi = sorted.last { self.startWeek = lo; self.endWeek = hi }
+        } else { self.customWeeks = nil }
     }
 
-    func occurs(inWeek w: Int) -> Bool { w >= startWeek && w <= endWeek && weekParity.matches(week: w) }
+    var isAutoColor: Bool { colorHex.trimmed.isEmpty }
+    var resolvedColorHex: String { isAutoColor ? CoursePalette.hex(forCourseName: name) : colorHex }
+
+    func occurs(inWeek w: Int) -> Bool {
+        if let cw = customWeeks, !cw.isEmpty { return cw.contains(w) }
+        return w >= startWeek && w <= endWeek && weekParity.matches(week: w)
+    }
     var periodRangeText: String { startPeriod == endPeriod ? "第\(startPeriod)节" : "第\(startPeriod)-\(endPeriod)节" }
     var weekRangeText: String {
+        if let cw = customWeeks, !cw.isEmpty {
+            var segs: [String] = []; var lo = cw[0]; var prev = cw[0]
+            for w in cw.dropFirst() {
+                if w == prev + 1 { prev = w } else { segs.append(lo == prev ? "\(lo)" : "\(lo)-\(prev)"); lo = w; prev = w }
+            }
+            segs.append(lo == prev ? "\(lo)" : "\(lo)-\(prev)")
+            return segs.joined(separator: ",") + "周"
+        }
         let base = startWeek == endWeek ? "第\(startWeek)周" : "\(startWeek)-\(endWeek)周"
         return weekParity == .all ? base : "\(base)(\(weekParity.displayName))"
     }
@@ -84,6 +105,12 @@ struct SemesterConfig: Codable, Hashable, Sendable {
     var reminderMinutesBefore: Int
     var autoLiveActivityEnabled: Bool?
     var liveActivityWindowHours: Int?
+    var liveActivityWindowMinutes: Int?
+    var effectiveLiveWindowMinutes: Int {
+        if let m = liveActivityWindowMinutes { return min(max(m, 15), 240) }
+        if let h = liveActivityWindowHours { return min(max(h * 60, 15), 240) }
+        return 240
+    }
 
     init(semesterName: String = "当前学期", startDate: Date = SemesterConfig.defaultStartDate(), totalWeeks: Int = 18, periods: [PeriodTime] = PeriodTime.defaultSchedule, reminderEnabled: Bool = true, reminderMinutesBefore: Int = 15) {
         self.semesterName = semesterName; self.startDate = SemesterConfig.mondayOfWeek(containing: startDate)
@@ -184,6 +211,7 @@ extension Calendar {
 
 extension Color {
     static func rgbComponents(hex: String) -> (Double, Double, Double) {
+        if hex.trimmingCharacters(in: .whitespaces).isEmpty { return rgbComponents(hex: CoursePalette.defaultHex) }
         var v: UInt64 = 0
         for ch in hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted).utf8 {
             v <<= 4

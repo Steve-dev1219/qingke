@@ -16,7 +16,7 @@ struct TodayView: View {
 
     private var all: [CourseDTO] { records.map { $0.toDTO() } }
     private var cardBg: Color { Color(.secondarySystemGroupedBackground) }
-    private func ac(_ c: CourseDTO) -> Color { Color.courseAccent(hex: c.colorHex, colorScheme: scheme) }
+    private func ac(_ c: CourseDTO) -> Color { Color.courseAccent(hex: c.resolvedColorHex, colorScheme: scheme) }
 
     var body: some View {
         NavigationStack {
@@ -119,7 +119,7 @@ struct TodayView: View {
                                            startPoint: .topLeading, endPoint: .bottomTrailing)) }
                 }
                 .overlay(alignment: .leading) { RoundedRectangle(cornerRadius: 2).fill(c).frame(width: 4).padding(.vertical, 12).padding(.leading, 4) }
-                .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.courseBorder(hex: o.course.colorHex, colorScheme: scheme), lineWidth: 0.7) }
+                .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.courseBorder(hex: o.course.resolvedColorHex, colorScheme: scheme), lineWidth: 0.7) }
             }.buttonStyle(.plain)
         } else {
             Text("未来 14 天内暂无排课").font(.subheadline).foregroundStyle(.secondary)
@@ -143,8 +143,8 @@ struct TodayView: View {
                     Text([o.course.periodRangeText, o.course.room, o.course.teacher].filter { !$0.isEmpty }.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
                 .padding(10).frame(maxWidth: .infinity, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: 12).fill(Color.courseSurface(hex: o.course.colorHex, colorScheme: scheme)))
-                .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.courseBorder(hex: o.course.colorHex, colorScheme: scheme), lineWidth: 0.6) }
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color.courseSurface(hex: o.course.resolvedColorHex, colorScheme: scheme)))
+                .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.courseBorder(hex: o.course.resolvedColorHex, colorScheme: scheme), lineWidth: 0.6) }
                 .opacity(done ? 0.68 : 1)
             }
         }.buttonStyle(.plain)

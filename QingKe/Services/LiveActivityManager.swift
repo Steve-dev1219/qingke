@@ -14,7 +14,7 @@ enum LiveActivityManager {
 
     static func state(for o: ScheduledOccurrence, next: ScheduledOccurrence?) -> NextCourseActivityAttributes.ContentState {
         .init(courseName: o.course.name, room: o.course.room, teacher: o.course.teacher,
-              startDate: o.startDate, endDate: o.endDate, colorHex: o.course.colorHex,
+              startDate: o.startDate, endDate: o.endDate, colorHex: o.course.resolvedColorHex,
               occurrenceId: o.id,
               nextCourseName: next?.course.name, nextCourseRoom: next?.course.room,
               nextCourseStart: next?.startDate)
@@ -72,7 +72,7 @@ enum LiveActivityManager {
             return
         }
         let now = Date.now
-        let window = TimeInterval((config.liveActivityWindowHours ?? 4) * 3600)
+        let window = TimeInterval(config.effectiveLiveWindowMinutes * 60)
         guard let occ = ScheduleQuery.currentOrNextOccurrence(from: courses, at: now, config: config, horizonDays: 1),
               occ.startDate.timeIntervalSince(now) <= window else {
             Task { await endAll() }

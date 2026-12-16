@@ -65,8 +65,8 @@ struct QingKeWidgetEntryView: View {
         }.widgetURL(family == .systemSmall ? (entry.next.flatMap { URL(string: "qingke://course/\($0.course.id.uuidString)") } ?? URL(string: "qingke://today")) : URL(string: "qingke://today"))
     }
 
-    private func ac(_ c: CourseDTO) -> Color { mode == .fullColor ? Color.courseAccent(hex: c.colorHex, colorScheme: scheme) : .primary }
-    private func surf(_ c: CourseDTO, _ fallbackOpacity: Double = 0.08) -> Color { mode == .fullColor ? Color.courseSurface(hex: c.colorHex, colorScheme: scheme) : Color.primary.opacity(fallbackOpacity) }
+    private func ac(_ c: CourseDTO) -> Color { mode == .fullColor ? Color.courseAccent(hex: c.resolvedColorHex, colorScheme: scheme) : .primary }
+    private func surf(_ c: CourseDTO, _ fallbackOpacity: Double = 0.08) -> Color { mode == .fullColor ? Color.courseSurface(hex: c.resolvedColorHex, colorScheme: scheme) : Color.primary.opacity(fallbackOpacity) }
 
     @ViewBuilder private var smallView: some View {
         if let x = entry.next {

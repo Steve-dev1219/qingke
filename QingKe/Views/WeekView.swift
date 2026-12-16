@@ -33,6 +33,10 @@ struct WeekView: View {
 
     var body: some View {
         NavigationStack {
+            GeometryReader { geo in
+            let count = max(1, store.config.periods.count)
+            let fitH = floor(max(0, geo.size.height - 60) / CGFloat(count))
+            let effRowH = min(max(rowH, fitH), max(rowH * 1.7, 96))
             ScrollView(.horizontal) {
                 LazyHStack(spacing: 0) {
                     ForEach(1...max(1, store.config.totalWeeks), id: \.self) { w in
@@ -41,7 +45,7 @@ struct WeekView: View {
                             dates: store.config.weekDates(for: w),
                             coursesByDay: index[w] ?? [:],
                             periods: store.config.periods,
-                            rowH: rowH, colW: colW,
+                            rowH: effRowH, colW: colW,
                             cardOpacity: bg.config.isCustom ? bg.config.cardOpacity : 1,
                             onSelect: { selected = $0 },
                             onTapEmpty: { wd, sp, ep in
@@ -59,7 +63,8 @@ struct WeekView: View {
             .scrollIndicators(.hidden)
             .scrollTargetBehavior(.paging)
             .scrollPosition(id: $scrolledWeek)
-            .background { ScheduleBackgroundView(store: bg) }
+            .background { ScheduleBackgroundView(store: bg).drawingGroup(opaque: true) }
+            }
             .navigationTitle("第 \(week) 周").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -176,7 +181,7 @@ struct WeekPageView: View, Equatable {
         VStack(spacing: 0) {
             headerRow
             Divider()
-            ScrollView(.vertical) { grid.padding(.top, 5).padding(.bottom, 84) }
+            ScrollView(.vertical) { grid.padding(.top, 5).padding(.bottom, 10) }
         }
     }
 
@@ -199,7 +204,7 @@ struct WeekPageView: View, Equatable {
             }
         }
         .padding(.horizontal, 5)
-        .background(.ultraThinMaterial.opacity(0.7))
+        .background(Color(.systemBackground).opacity(0.82))
     }
 
     private var grid: some View {
@@ -298,7 +303,7 @@ struct WeekPageView: View, Equatable {
 
     private func cell(_ c: CourseDTO) -> some View {
         let span = max(1, c.endPeriod - c.startPeriod + 1)
-        let ac = Color.courseAccent(hex: c.colorHex, colorScheme: scheme)
+        let ac = Color.courseAccent(hex: c.resolvedColorHex, colorScheme: scheme)
         let ch = CGFloat(span) * rowH - 4
         let startIdx = periods.firstIndex { $0.period == c.startPeriod } ?? max(0, c.startPeriod - 1)
         let oy = CGFloat(startIdx) * rowH + 2
@@ -318,15 +323,15 @@ struct WeekPageView: View, Equatable {
             .padding(4.5)
             .frame(maxWidth: .infinity, minHeight: ch, maxHeight: ch, alignment: .topLeading)
             .background {
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(Color(.systemBackground).opacity(cardOpacity))
-                    .overlay { RoundedRectangle(cornerRadius: 10).fill(Color.courseSurface(hex: c.colorHex, colorScheme: scheme)) }
+                ZStack(alignment: .top) {
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(Color.courseSurface(hex: c.resolvedColorHex, colorScheme: scheme))
+                        .background(Color(.systemBackground).opacity(cardOpacity),
+                                    in: RoundedRectangle(cornerRadius: 10))
+                    RoundedRectangle(cornerRadius: 1.5).fill(ac).frame(height: 2.5)
+                        .padding(.horizontal, 5).padding(.top, 2)
+                }
             }
-            .overlay(alignment: .top) {
-                RoundedRectangle(cornerRadius: 1.5).fill(ac).frame(height: 2.5)
-                    .padding(.horizontal, 5).padding(.top, 2)
-            }
-            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Color.courseBorder(hex: c.colorHex, colorScheme: scheme), lineWidth: 0.6) }
         }
         .buttonStyle(PressScaleButtonStyle())
         .padding(.top, oy)

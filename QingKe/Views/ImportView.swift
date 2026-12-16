@@ -198,7 +198,7 @@ private struct PreviewConfirmSheet: View {
                         Button { if on { ids.remove(c.id) } else { ids.insert(c.id) } } label: {
                             HStack(spacing: 9) {
                                 Image(systemName: on ? "checkmark.circle.fill" : "circle").foregroundStyle(on ? Color.accentColor : .secondary)
-                                RoundedRectangle(cornerRadius: 2).fill(Color(hex: c.colorHex)).frame(width: 4, height: 28)
+                                RoundedRectangle(cornerRadius: 2).fill(Color(hex: c.resolvedColorHex)).frame(width: 4, height: 28)
                                 VStack(alignment: .leading) {
                                     Text(c.name + (c.status == .pending ? "（待筛选）" : "")).font(.body.weight(.semibold)).foregroundStyle(c.status == .pending ? .orange : .primary)
                                     Text("\(c.weekdayText) \(c.periodRangeText) · \(c.weekRangeText) \(c.room)").font(.caption).foregroundStyle(.secondary)

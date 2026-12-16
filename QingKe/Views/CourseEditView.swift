@@ -12,7 +12,7 @@ struct CourseDetailSheet: View {
             List {
                 Section {
                     HStack(spacing: 10) {
-                        RoundedRectangle(cornerRadius: 3).fill(Color(hex: course.colorHex)).frame(width: 5, height: 34)
+                        RoundedRectangle(cornerRadius: 3).fill(Color(hex: course.resolvedColorHex)).frame(width: 5, height: 34)
                         VStack(alignment: .leading) { Text(course.name).font(.title3.weight(.bold)); if course.isSample { Text("示例数据").font(.caption2).foregroundStyle(.secondary) } }
                     }
                 }
@@ -66,24 +66,34 @@ struct CourseEditView: View {
     @State private var sw: Int
     @State private var ew: Int
     @State private var parity: WeekParity
+    @State private var selectedWeeks: Set<Int>
+    @State private var showWeekPicker = false
     @State private var confirmDel = false
 
     private var isEdit: Bool { if case .edit = mode { return true }; return false }
+    private var weeksSummary: String {
+        let w = selectedWeeks.sorted()
+        guard let lo = w.first, let hi = w.last else { return "未选择" }
+        if w.count == hi - lo + 1 { return lo == hi ? "第\(lo)周" : "第\(lo)-\(hi)周" }
+        return CourseDTO(name: "x", weekday: 1, startPeriod: 1, endPeriod: 1, customWeeks: w).weekRangeText
+    }
 
     init(mode: Mode) {
         self.mode = mode
         switch mode {
         case .create(let d, let dsp, let dep, let vw):
             _id = State(initialValue: UUID()); _name = State(initialValue: ""); _teacher = State(initialValue: "")
-            _room = State(initialValue: ""); _colorHex = State(initialValue: CoursePalette.defaultHex); _note = State(initialValue: "")
+            _room = State(initialValue: ""); _colorHex = State(initialValue: ""); _note = State(initialValue: "")
             _weekday = State(initialValue: min(max(d, 1), 7))
             _sp = State(initialValue: max(1, dsp)); _ep = State(initialValue: max(max(1, dsp), dep ?? (dsp + 1)))
             _sw = State(initialValue: 1); _ew = State(initialValue: max(16, vw ?? 1)); _parity = State(initialValue: .all)
+            _selectedWeeks = State(initialValue: Set(1...max(16, vw ?? 1)))
         case .edit(let c):
             _id = State(initialValue: c.id); _name = State(initialValue: c.name); _teacher = State(initialValue: c.teacher)
             _room = State(initialValue: c.room); _colorHex = State(initialValue: c.colorHex); _note = State(initialValue: c.note)
             _weekday = State(initialValue: c.weekday); _sp = State(initialValue: c.startPeriod); _ep = State(initialValue: c.endPeriod)
             _sw = State(initialValue: c.startWeek); _ew = State(initialValue: c.endWeek); _parity = State(initialValue: c.weekParity)
+            _selectedWeeks = State(initialValue: Set(c.customWeeks ?? (c.startWeek...c.endWeek).filter { c.weekParity.matches(week: $0) }))
         }
     }
 
@@ -97,13 +107,26 @@ struct CourseEditView: View {
                     Picker("结束节", selection: $ep) { ForEach(store.config.periods.filter { $0.period >= sp }) { Text("第\($0.period)节(\($0.endText))").tag($0.period) } }
                 }
                 Section("周次") {
-                    let maxW = max(store.config.totalWeeks, ew, sw, 1)
-                    Stepper("起始：第 \(sw) 周", value: $sw, in: 1...maxW).onChange(of: sw) { _, v in if ew < v { ew = v } }
-                    Stepper("结束：第 \(ew) 周", value: $ew, in: sw...maxW)
-                    Picker("单双周", selection: $parity) { ForEach(WeekParity.allCases) { Text($0.displayName).tag($0) } }.pickerStyle(.segmented)
+                    Button { showWeekPicker = true } label: {
+                        HStack {
+                            Text("上课周数").foregroundStyle(.primary)
+                            Spacer()
+                            Text(weeksSummary).foregroundStyle(.secondary).lineLimit(1)
+                            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                        }
+                    }
                 }
                 Section("颜色") {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: 6) {
+                        Button { colorHex = "" } label: {
+                            VStack(spacing: 2) {
+                                Circle().fill(Color(hex: CoursePalette.hex(forCourseName: name.trimmed.isEmpty ? "课" : name)))
+                                    .frame(width: 32, height: 32)
+                                    .overlay { Image(systemName: "sparkles").font(.caption.weight(.bold)).foregroundStyle(.white) }
+                                    .overlay { if colorHex.isEmpty { Circle().strokeBorder(Color.accentColor.opacity(0.6), lineWidth: 2.5).padding(-4) } }
+                                Text("自动").font(.caption2).foregroundStyle(.secondary)
+                            }.frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                        }.buttonStyle(.plain).accessibilityLabel("自动颜色")
                         ForEach(CoursePalette.swatches) { s in
                             let sel = s.hex.caseInsensitiveCompare(colorHex) == .orderedSame
                             Button { colorHex = s.hex } label: {
@@ -125,17 +148,78 @@ struct CourseEditView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("保存") {
+                        let weeks = selectedWeeks.sorted()
                         let dto = CourseDTO(id: id, name: name.trimmed, teacher: teacher.trimmed, room: room.trimmed,
                                             colorHex: colorHex, weekday: weekday, startPeriod: sp, endPeriod: max(sp, ep),
-                                            startWeek: sw, endWeek: max(sw, ew), weekParity: parity, note: note.trimmed, isSample: false)
+                                            startWeek: weeks.first ?? sw, endWeek: weeks.last ?? ew, weekParity: .all,
+                                            note: note.trimmed, isSample: false, customWeeks: weeks.isEmpty ? nil : weeks)
                         Task { await store.upsert(dto: dto, in: modelContext); dismiss() }
-                    }.disabled(name.trimmed.isEmpty)
+                    }.disabled(name.trimmed.isEmpty || selectedWeeks.isEmpty)
                 }
+            }
+            .sheet(isPresented: $showWeekPicker) {
+                WeekPickerSheet(totalWeeks: max(store.config.totalWeeks, selectedWeeks.max() ?? 1),
+                                selected: $selectedWeeks)
             }
             .confirmationDialog("删除「\(name)」？", isPresented: $confirmDel, titleVisibility: .visible) {
                 Button("删除", role: .destructive) { Task { await store.delete(id: id, in: modelContext); dismiss() } }
                 Button("取消", role: .cancel) {}
             }
         }
+    }
+}
+
+// MARK: - 周数网格多选（WakeUp 式）
+
+struct WeekPickerSheet: View {
+    let totalWeeks: Int
+    @Binding var selected: Set<Int>
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 16) {
+                HStack(spacing: 10) {
+                    quickButton("单周") { selected = Set((1...totalWeeks).filter { $0 % 2 == 1 }) }
+                    quickButton("双周") { selected = Set((1...totalWeeks).filter { $0 % 2 == 0 }) }
+                    quickButton("全选") { selected = Set(1...totalWeeks) }
+                    quickButton("清空") { selected = [] }
+                }
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 5), spacing: 10) {
+                    ForEach(1...max(1, totalWeeks), id: \.self) { w in
+                        let on = selected.contains(w)
+                        Button {
+                            if on { selected.remove(w) } else { selected.insert(w) }
+                        } label: {
+                            Text("\(w)").font(.body.weight(on ? .semibold : .regular).monospacedDigit())
+                                .foregroundStyle(on ? Color.accentColor : .secondary)
+                                .frame(maxWidth: .infinity, minHeight: 46)
+                                .background(on ? Color.accentColor.opacity(0.14) : Color(.secondarySystemFill),
+                                            in: RoundedRectangle(cornerRadius: 12))
+                        }.buttonStyle(.plain)
+                    }
+                }
+                Spacer()
+                Text(selected.isEmpty ? "至少选择一周" : "已选 \(selected.count) 周")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            .padding(16)
+            .navigationTitle("上课周数").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("完成") { dismiss() }.disabled(selected.isEmpty)
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+    }
+
+    private func quickButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(title, action: action)
+            .font(.subheadline.weight(.medium))
+            .padding(.horizontal, 14).padding(.vertical, 7)
+            .background(Color(.secondarySystemFill), in: Capsule())
+            .buttonStyle(.plain)
     }
 }
