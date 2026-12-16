@@ -180,7 +180,7 @@ struct WeekPageView: View, Equatable {
     var body: some View {
         VStack(spacing: 0) {
             headerRow
-            Divider()
+            Divider().opacity(0.35)
             ScrollView(.vertical) { grid.padding(.top, 5).padding(.bottom, 10) }
         }
     }
@@ -204,7 +204,6 @@ struct WeekPageView: View, Equatable {
             }
         }
         .padding(.horizontal, 5)
-        .background(Color(.systemBackground).opacity(0.82))
     }
 
     private var grid: some View {
