@@ -1,5 +1,18 @@
 import SwiftData
 import SwiftUI
+import UserNotifications
+
+/// 课前通知点击 / 快捷按钮：进前台后立刻为下一节课开启灵动岛
+final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = NotificationDelegate()
+    var onStartLive: (() -> Void)?
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        await MainActor.run { onStartLive?() }
+    }
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        [.banner, .sound]
+    }
+}
 
 @main
 struct QingKeApp: App {
@@ -8,6 +21,8 @@ struct QingKeApp: App {
     private let modelContainer: ModelContainer?
 
     init() {
+        UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
+        _ = NotificationManager.shared
         let schema = Schema([CourseRecord.self])
         // 依次尝试：App Group 共享容器 → 本地容器 → 内存容器；全部失败则显示错误页，绝不崩溃
         modelContainer =

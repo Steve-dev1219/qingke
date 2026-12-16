@@ -15,6 +15,8 @@ struct PeriodTime: Codable, Hashable, Sendable, Identifiable {
     var startText: String { String(format: "%02d:%02d", startHour, startMinute) }
     var endText: String { String(format: "%02d:%02d", endHour, endMinute) }
     var rangeText: String { "\(startText)-\(endText)" }
+    var startMinutes: Int { startHour * 60 + startMinute }
+    var endMinutes: Int { endHour * 60 + endMinute }
 
     func date(on day: Date, hour: Int, minute: Int, calendar: Calendar = .qingKe) -> Date? {
         var c = calendar.dateComponents([.year, .month, .day], from: day)
@@ -51,7 +53,7 @@ struct CourseDTO: Codable, Hashable, Sendable, Identifiable {
     ) {
         self.id = id; self.name = name; self.teacher = teacher; self.room = room; self.colorHex = colorHex
         self.weekday = min(max(weekday, 1), 7)
-        self.startPeriod = min(max(startPeriod, 1), 12); self.endPeriod = min(max(endPeriod, self.startPeriod), 12)
+        self.startPeriod = min(max(startPeriod, 1), 20); self.endPeriod = min(max(endPeriod, self.startPeriod), 20)
         self.startWeek = max(startWeek, 1); self.endWeek = max(endWeek, self.startWeek)
         self.weekParity = weekParity; self.note = note; self.isSample = isSample; self.status = status
     }
@@ -80,6 +82,8 @@ struct SemesterConfig: Codable, Hashable, Sendable {
     var periods: [PeriodTime]
     var reminderEnabled: Bool
     var reminderMinutesBefore: Int
+    var autoLiveActivityEnabled: Bool?
+    var liveActivityWindowHours: Int?
 
     init(semesterName: String = "当前学期", startDate: Date = SemesterConfig.defaultStartDate(), totalWeeks: Int = 18, periods: [PeriodTime] = PeriodTime.defaultSchedule, reminderEnabled: Bool = true, reminderMinutesBefore: Int = 15) {
         self.semesterName = semesterName; self.startDate = SemesterConfig.mondayOfWeek(containing: startDate)
@@ -160,10 +164,11 @@ enum ScheduleQuery: Sendable {
 
 enum CoursePalette: Sendable {
     struct Swatch: Hashable, Sendable, Identifiable { var id: String { hex }; let name, hex: String }
-    static let defaultHex = "#2563EB"
+    static let defaultHex = "#2E9BFF"
     static let swatches: [Swatch] = [
-        ("晴空蓝","#2563EB"),("青岚绿","#0D9488"),("星航靛","#4F46E5"),("琥珀金","#D97706"),("珊瑚红","#E11D48"),
-        ("翠竹青","#059669"),("紫苑紫","#7C3AED"),("云霞橙","#EA580C"),("湖水青","#0284C7"),("雾莓粉","#DB2777")
+        ("海盐蓝","#2E9BFF"),("薄荷青","#12B5A5"),("香芋紫","#8B7CF6"),("蜜桃粉","#FF7AA8"),("西柚橙","#FF8A3D"),
+        ("柠黄绿","#7BC950"),("晴空蓝","#3E7BFA"),("湖水青","#22A8D8"),("珊瑚红","#FF5C6C"),("葡萄紫","#A259E6"),
+        ("奶油金","#F2A93B"),("莓果粉","#E754A8")
     ].map { Swatch(name: $0.0, hex: $0.1) }
     static func hex(forCourseName name: String) -> String {
         var h: UInt64 = 5381; for s in name.unicodeScalars { h = ((h << 5) &+ h) &+ UInt64(s.value) }
@@ -174,7 +179,7 @@ enum CoursePalette: Sendable {
 extension String { var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) } }
 
 extension Calendar {
-    static var qingKe: Calendar { var c = Calendar(identifier: .gregorian); c.firstWeekday = 2; c.locale = Locale(identifier: "zh_CN"); return c }
+    static let qingKe: Calendar = { var c = Calendar(identifier: .gregorian); c.firstWeekday = 2; c.locale = Locale(identifier: "zh_CN"); c.timeZone = .autoupdatingCurrent; return c }()
 }
 
 extension Color {

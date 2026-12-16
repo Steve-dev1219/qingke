@@ -18,9 +18,20 @@ struct NextCourseLiveActivity: Widget {
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 3) {
-                    Text(context.state.startDate, style: .time).font(.headline.monospacedDigit())
-                    Text("距上课 \(context.state.startDate, style: .relative)")
-                        .font(.caption).foregroundStyle(.secondary)
+                    if context.state.startDate > .now {
+                        Text(context.state.startDate, style: .time).font(.headline.monospacedDigit())
+                        Text("距上课 \(context.state.startDate, style: .relative)")
+                            .font(.caption).foregroundStyle(.secondary)
+                    } else if context.state.endDate > .now {
+                        Text(context.state.endDate, style: .time).font(.headline.monospacedDigit())
+                        Text("距下课 \(context.state.endDate, style: .relative)")
+                            .font(.caption).foregroundStyle(.secondary)
+                    } else if let nn = context.state.nextCourseName {
+                        Text("已下课").font(.headline)
+                        Text("下一节 \(nn)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    } else {
+                        Text("已下课").font(.headline)
+                    }
                 }
             }
             .padding(14)
@@ -39,15 +50,20 @@ struct NextCourseLiveActivity: Widget {
                     HStack {
                         Text(context.state.courseName).font(.headline).lineLimit(1)
                         Spacer()
-                        Text("距上课 \(context.state.startDate, style: .relative)")
-                            .font(.subheadline).foregroundStyle(.secondary)
+                        if context.state.startDate > .now {
+                            Text("距上课 \(context.state.startDate, style: .relative)")
+                                .font(.subheadline).foregroundStyle(.secondary)
+                        } else if context.state.endDate > .now {
+                            Text("距下课 \(context.state.endDate, style: .relative)")
+                                .font(.subheadline).foregroundStyle(.secondary)
+                        }
                     }
                 }
             } compactLeading: {
                 Image(systemName: "calendar.badge.clock")
                     .foregroundStyle(Color(hex: context.state.colorHex))
             } compactTrailing: {
-                Text(context.state.startDate, style: .relative)
+                Text(context.state.startDate > .now ? context.state.startDate : context.state.endDate, style: .relative)
                     .font(.caption.monospacedDigit()).frame(maxWidth: 52)
             } minimal: {
                 Image(systemName: "calendar.badge.clock")

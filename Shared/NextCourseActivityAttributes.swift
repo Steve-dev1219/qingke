@@ -10,6 +10,10 @@ struct NextCourseActivityAttributes: ActivityAttributes {
         var startDate: Date
         var endDate: Date
         var colorHex: String
+        var occurrenceId: String?
+        var nextCourseName: String?
+        var nextCourseRoom: String?
+        var nextCourseStart: Date?
     }
     var semesterName: String
 }

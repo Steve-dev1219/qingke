@@ -210,7 +210,7 @@ enum ScheduleParsers: Sendable {
             let row = g[r], lefts = (0..<min(minC, row.count)).compactMap { row[$0]?.text }
             let pr: (Int, Int)
             if let p = lefts.reversed().compactMap(period).first ?? period(lefts.joined(separator: " ")) { pr = p; cur = p.1 + 1 }
-            else { guard colDay.keys.contains(where: { $0 < row.count && !trim(row[$0]?.text ?? "").isEmpty }) else { continue }; pr = (min(cur, 12), min(cur, 12)); cur += 1 }
+            else { guard colDay.keys.contains(where: { $0 < row.count && !trim(row[$0]?.text ?? "").isEmpty }) else { continue }; pr = (min(cur, 20), min(cur, 20)); cur += 1 }
             for (col, wd) in colDay.sorted(by: { $0.key < $1.key }) {
                 guard col < row.count, let cell = row[col], cell.origin else { continue }
                 let t = trim(cell.text); if t.isEmpty || t == "-" || t == "无" { continue }
@@ -308,12 +308,12 @@ enum ScheduleParsers: Sendable {
 
     private static func period(_ text: String) -> (Int, Int)? {
         for p in ["[第\\[\\(（]?0?(\\d{1,2})[-~至到,]0?(\\d{1,2})小?节", "\\[0?(\\d{1,2})[-~]0?(\\d{1,2})\\]"] {
-            if let m = mat(text, p).first, m.count > 2, let a = Int(m[1]), let b = Int(m[2]), a >= 1, b <= 12 { return (min(a, b), max(a, b)) }
+            if let m = mat(text, p).first, m.count > 2, let a = Int(m[1]), let b = Int(m[2]), a >= 1, b <= 20 { return (min(a, b), max(a, b)) }
         }
-        if let m = mat(text, "第0?(\\d{1,2})小?节").first, m.count > 1, let a = Int(m[1]), (1...12).contains(a) { return (a, a) }
+        if let m = mat(text, "第0?(\\d{1,2})小?节").first, m.count > 1, let a = Int(m[1]), (1...20).contains(a) { return (a, a) }
         let t = trim(text)
-        if let m = mat(t, "^0?(\\d{1,2})[-~]0?(\\d{1,2})$").first, m.count > 2, let a = Int(m[1]), let b = Int(m[2]), a >= 1, b <= 12 { return (min(a, b), max(a, b)) }
-        return Int(t).flatMap { (1...12).contains($0) ? ($0, $0) : nil }
+        if let m = mat(t, "^0?(\\d{1,2})[-~]0?(\\d{1,2})$").first, m.count > 2, let a = Int(m[1]), let b = Int(m[2]), a >= 1, b <= 20 { return (min(a, b), max(a, b)) }
+        return Int(t).flatMap { (1...20).contains($0) ? ($0, $0) : nil }
     }
 
     private static func weekday(_ s: String) -> Int? { let t = trim(s); return Int(t).flatMap { (1...7).contains($0) ? $0 : nil } ?? findWd(t) }
@@ -328,7 +328,7 @@ enum ScheduleParsers: Sendable {
     private static func afterColon(_ s: String) -> String { s.firstIndex(where: { $0 == ":" || $0 == "：" }).map { trim(String(s[s.index(after: $0)...])) } ?? s }
     private static func clean(_ s: String) -> String { trim(rep(s.replacingOccurrences(of: "★", with: "").replacingOccurrences(of: "☆", with: ""), "\\s*\\[(必修|选修|限选|任选)\\]$", "")) }
     private static func fInt(_ s: String) -> Int? { mat(s, "(\\d+)").first.flatMap { $0.count > 1 ? Int($0[1]) : nil } }
-    private static func span(_ a: String, _ n: String) -> Int { mat(a, "(?i)\\b\(n)=[\"']?(\\d+)[\"']?").first.flatMap { $0.count > 1 ? Int($0[1]) : nil }.map { min(max($0, 1), 12) } ?? 1 }
+    private static func span(_ a: String, _ n: String) -> Int { mat(a, "(?i)\\b\(n)=[\"']?(\\d+)[\"']?").first.flatMap { $0.count > 1 ? Int($0[1]) : nil }.map { min(max($0, 1), 20) } ?? 1 }
     private static func htmlText(_ html: String) -> String {
         var s = rep(rep(rep(html, "(?i)<br\\s*/?>", "\n"), "(?i)</?(p|div|li|tr|h[1-6])\\b[^>]*>", "\n"), "(?is)<[^>]+>", "")
         for (k, v) in [("&nbsp;"," "),("&#160;"," "),("&amp;","&"),("&lt;","<"),("&gt;",">"),("&quot;","\""),("&#39;","'")] { s = s.replacingOccurrences(of: k, with: v) }

@@ -39,8 +39,14 @@ struct CourseDetailSheet: View {
 
 struct CourseEditView: View {
     enum Mode: Identifiable {
-        case create(defaultWeekday: Int), edit(CourseDTO)
-        var id: String { switch self { case .create(let d): "c-\(d)"; case .edit(let c): c.id.uuidString } }
+        case create(defaultWeekday: Int, defaultStartPeriod: Int = 1, defaultEndPeriod: Int? = nil, viewingWeek: Int? = nil)
+        case edit(CourseDTO)
+        var id: String {
+            switch self {
+            case .create(let d, let sp, let ep, let vw): "c-\(d)-\(sp)-\(ep ?? sp)-\(vw ?? 0)"
+            case .edit(let c): c.id.uuidString
+            }
+        }
     }
 
     let mode: Mode
@@ -67,11 +73,12 @@ struct CourseEditView: View {
     init(mode: Mode) {
         self.mode = mode
         switch mode {
-        case .create(let d):
+        case .create(let d, let dsp, let dep, let vw):
             _id = State(initialValue: UUID()); _name = State(initialValue: ""); _teacher = State(initialValue: "")
             _room = State(initialValue: ""); _colorHex = State(initialValue: CoursePalette.defaultHex); _note = State(initialValue: "")
-            _weekday = State(initialValue: min(max(d, 1), 7)); _sp = State(initialValue: 1); _ep = State(initialValue: 2)
-            _sw = State(initialValue: 1); _ew = State(initialValue: 16); _parity = State(initialValue: .all)
+            _weekday = State(initialValue: min(max(d, 1), 7))
+            _sp = State(initialValue: max(1, dsp)); _ep = State(initialValue: max(max(1, dsp), dep ?? (dsp + 1)))
+            _sw = State(initialValue: 1); _ew = State(initialValue: max(16, vw ?? 1)); _parity = State(initialValue: .all)
         case .edit(let c):
             _id = State(initialValue: c.id); _name = State(initialValue: c.name); _teacher = State(initialValue: c.teacher)
             _room = State(initialValue: c.room); _colorHex = State(initialValue: c.colorHex); _note = State(initialValue: c.note)
@@ -101,7 +108,10 @@ struct CourseEditView: View {
                             let sel = s.hex.caseInsensitiveCompare(colorHex) == .orderedSame
                             Button { colorHex = s.hex } label: {
                                 Circle().fill(Color(hex: s.hex)).frame(width: 32, height: 32)
+                                    .overlay { if sel { Circle().strokeBorder(Color(hex: s.hex).opacity(0.55), lineWidth: 2.5).padding(-4) } }
                                     .overlay { if sel { Image(systemName: "checkmark").font(.caption.weight(.bold)).foregroundStyle(.white) } }
+                                    .scaleEffect(sel ? 1.08 : 1)
+                                    .animation(.spring(response: 0.3, dampingFraction: 0.6), value: sel)
                                     .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
                             }.buttonStyle(.plain).accessibilityLabel(s.name).accessibilityAddTraits(sel ? .isSelected : [])
                         }
