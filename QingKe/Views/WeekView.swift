@@ -63,7 +63,7 @@ struct WeekView: View {
             .scrollIndicators(.hidden)
             .scrollTargetBehavior(.paging)
             .scrollPosition(id: $scrolledWeek)
-            .background { ScheduleBackgroundView(store: bg).drawingGroup(opaque: true) }
+            .background { ScheduleBackgroundView(store: bg) }
             }
             .navigationTitle("第 \(week) 周").navigationBarTitleDisplayMode(.inline)
             .toolbar {

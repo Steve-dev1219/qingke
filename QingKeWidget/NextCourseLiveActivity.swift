@@ -74,8 +74,10 @@ struct NextCourseLiveActivity: Widget {
                 CountdownText(target: context.state.startDate > .now ? context.state.startDate : context.state.endDate,
                               showsHours: false)
                     .font(.caption.monospacedDigit().weight(.semibold))
-                    .lineLimit(1).minimumScaleFactor(0.75)
-                    .frame(maxWidth: 54)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                    .frame(width: 46, alignment: .center)
+                    .padding(.trailing, 2)
             } minimal: {
                 Image(systemName: "calendar.badge.clock")
                     .foregroundStyle(Color(hex: context.state.colorHex))
