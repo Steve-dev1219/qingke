@@ -26,7 +26,7 @@ enum LiveActivityManager {
         let st = state(for: occurrence, next: next)
         Task {
             await endAll()
-            let content = ActivityContent(state: st, staleDate: occurrence.startDate.addingTimeInterval(300), relevanceScore: 0)
+            let content = ActivityContent(state: st, staleDate: occurrence.startDate, relevanceScore: 0)
             if let act = try? Activity.request(attributes: NextCourseActivityAttributes(semesterName: semesterName),
                                                content: content, pushType: nil) {
                 observeDismissal(activityID: act.id, occurrenceID: occurrence.id)
@@ -78,7 +78,7 @@ enum LiveActivityManager {
             Task { await endAll() }
             return
         }
-        if now > occ.startDate.addingTimeInterval(300) {
+        if now > occ.startDate {
             // 已上课超过 5 分钟：结束本节活动；下一节在窗口内则直接切过去
             if let nxt = ScheduleQuery.upcomingOccurrences(from: courses, from: occ.endDate, days: 1, config: config).first,
                nxt.startDate.timeIntervalSince(now) <= window {
@@ -97,7 +97,7 @@ enum LiveActivityManager {
             if cur.content.state == st, existing.count == 1 { return }
             // agy 修法：detached 只捕获 Sendable 值，在非隔离上下文重新取 activities
             let keepID = cur.id
-            let staleDate = occ.startDate.addingTimeInterval(300)
+            let staleDate = occ.startDate
             let sameOccurrence = cur.content.state.occurrenceId == st.occurrenceId
             if sameOccurrence {
                 Task.detached {
