@@ -98,9 +98,9 @@ struct QingKeWidgetEntryView: View {
     private var mediumView: some View {
         let up = entry.today.filter { !$0.isFinished(at: entry.date) }, items = Array((up.isEmpty ? entry.today : up).prefix(3))
         return VStack(alignment: .leading, spacing: 6) {
-            HStack { Label("今日课表", systemImage: "calendar").font(.caption.weight(.semibold)).widgetAccentable(); Spacer(); Text("\(entry.weekText)·\(entry.today.count)门").font(.caption2) }.foregroundStyle(.secondary)
+            HStack { Label("今日课表", systemImage: "calendar").font(.caption.weight(.semibold)).widgetAccentable(); Spacer(); Text(SharedStore.isAppGroupAvailable ? "\(entry.weekText)·\(entry.today.count)门" : "未同步").font(.caption2) }.foregroundStyle(.secondary)
             if items.isEmpty {
-                Spacer(); Text("今天没有课程").font(.subheadline.weight(.semibold))
+                Spacer(); Text(SharedStore.isAppGroupAvailable ? "今天没有课程" : "打开清课同步课表").font(.subheadline.weight(.semibold))
                 if let n = entry.next { Text("下节：\(shortDay(n.startDate)) \(n.course.name)").font(.caption).foregroundStyle(.secondary).lineLimit(1) }
                 Spacer()
             } else { ForEach(items) { row($0) }; Spacer(minLength: 0) }

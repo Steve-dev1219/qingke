@@ -255,8 +255,10 @@ struct ScheduleBackgroundView: View {
                     Image(uiImage: img).resizable().scaledToFill()
                 } else { Color(.systemBackground) }
             }
-            if store.config.isCustom {
-                (scheme == .dark ? Color.black : Color.white).opacity(store.config.dimOpacity)
+            if scheme == .dark {
+                Color.black.opacity(store.config.isCustom ? max(store.config.dimOpacity, 0.58) : 0)
+            } else if store.config.isCustom {
+                Color.white.opacity(store.config.dimOpacity)
             }
         }
         .ignoresSafeArea()

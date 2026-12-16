@@ -66,6 +66,7 @@ struct WeekView: View {
             .background { ScheduleBackgroundView(store: bg) }
             }
             .navigationTitle("第 \(week) 周").navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(.hidden, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {

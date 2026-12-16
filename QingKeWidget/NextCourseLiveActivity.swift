@@ -71,13 +71,18 @@ struct NextCourseLiveActivity: Widget {
                 Image(systemName: "calendar.badge.clock")
                     .foregroundStyle(Color(hex: context.state.colorHex))
             } compactTrailing: {
-                CountdownText(target: context.state.startDate > .now ? context.state.startDate : context.state.endDate,
-                              showsHours: false)
+                if context.state.endDate <= .now {
+                    Text("已下课").font(.caption.weight(.semibold)).frame(width: 46, alignment: .center).padding(.trailing, 2)
+                } else if context.isStale || context.state.startDate <= .now {
+                    Text("已上课").font(.caption.weight(.semibold)).frame(width: 46, alignment: .center).padding(.trailing, 2)
+                } else {
+                    CountdownText(target: context.state.startDate, showsHours: false)
                     .font(.caption.monospacedDigit().weight(.semibold))
                     .multilineTextAlignment(.center)
                     .lineLimit(1).minimumScaleFactor(0.8)
                     .frame(width: 46, alignment: .center)
                     .padding(.trailing, 2)
+                }
             } minimal: {
                 Image(systemName: "calendar.badge.clock")
                     .foregroundStyle(Color(hex: context.state.colorHex))

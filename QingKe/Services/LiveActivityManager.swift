@@ -26,7 +26,7 @@ enum LiveActivityManager {
         let st = state(for: occurrence, next: next)
         Task {
             await endAll()
-            let content = ActivityContent(state: st, staleDate: occurrence.endDate)
+            let content = ActivityContent(state: st, staleDate: occurrence.startDate > .now ? occurrence.startDate : occurrence.endDate)
             if let act = try? Activity.request(attributes: NextCourseActivityAttributes(semesterName: semesterName),
                                                content: content, pushType: nil) {
                 observeDismissal(activityID: act.id, occurrenceID: occurrence.id)
@@ -87,7 +87,7 @@ enum LiveActivityManager {
             if cur.content.state == st, existing.count == 1 { return }
             // agy 修法：detached 只捕获 Sendable 值，在非隔离上下文重新取 activities
             let keepID = cur.id
-            let staleDate = occ.endDate
+            let staleDate = occ.startDate > .now ? occ.startDate : occ.endDate
             let sameOccurrence = cur.content.state.occurrenceId == st.occurrenceId
             if sameOccurrence {
                 Task.detached {
