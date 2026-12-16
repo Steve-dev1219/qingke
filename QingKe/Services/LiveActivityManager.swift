@@ -1,4 +1,5 @@
 import ActivityKit
+import BackgroundTasks
 import Foundation
 
 /// 灵动岛 / 锁屏 Live Activity：显示下一节课倒计时与教室
@@ -6,6 +7,22 @@ import Foundation
 @MainActor
 enum LiveActivityManager {
     static var isAvailable: Bool { ActivityAuthorizationInfo().areActivitiesEnabled }
+    static let dismissTaskID = "com.cook.qingke.dismissLiveActivity"
+
+    /// 上课后请系统后台唤醒一次自动关岛（时间由系统调度，允许延迟）
+    static func scheduleAutoDismiss(after startDate: Date) {
+        let req = BGAppRefreshTaskRequest(identifier: dismissTaskID)
+        req.earliestBeginDate = max(startDate, Date.now.addingTimeInterval(60))
+        try? BGTaskScheduler.shared.submit(req)
+    }
+
+    static func endExpiredActivities() async {
+        for a in Activity<NextCourseActivityAttributes>.activities
+        where a.content.state.startDate <= .now {
+            programmaticallyEndedIDs.insert(a.id)
+            await a.end(nil, dismissalPolicy: .immediate)
+        }
+    }
     private static let dismissedKey = "qingke.liveActivity.dismissedOccurrence"
     private static var syncing = false
     private static var pending: ([CourseDTO], SemesterConfig)?
@@ -30,6 +47,7 @@ enum LiveActivityManager {
             if let act = try? Activity.request(attributes: NextCourseActivityAttributes(semesterName: semesterName),
                                                content: content, pushType: nil) {
                 observeDismissal(activityID: act.id, occurrenceID: occurrence.id)
+                scheduleAutoDismiss(after: occurrence.startDate)
             }
         }
     }

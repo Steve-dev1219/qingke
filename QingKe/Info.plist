@@ -13,7 +13,9 @@
 			<array>
 				<string>qingke</string>
 			</array>
-		</dict>
+		<key>UIBackgroundModes</key><array><string>fetch</string></array>
+<key>BGTaskSchedulerPermittedIdentifiers</key><array><string>com.cook.qingke.dismissLiveActivity</string></array>
+</dict>
 	</array>
 	<key>NSSupportsLiveActivities</key>
 	<true/>

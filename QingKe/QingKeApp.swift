@@ -41,5 +41,8 @@ struct QingKeApp: App {
                     description: Text("无法打开本地数据库，请重启 App；若仍失败，请在系统设置中检查存储空间。"))
             }
         }
+        .backgroundTask(.appRefresh(LiveActivityManager.dismissTaskID)) {
+            await LiveActivityManager.endExpiredActivities()
+        }
     }
 }
