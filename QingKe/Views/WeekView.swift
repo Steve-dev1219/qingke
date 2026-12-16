@@ -87,7 +87,10 @@ struct WeekView: View {
                 }
             }
             .onChange(of: store.dataVersion, initial: true) { _, _ in rebuildIndex() }
-            .onChange(of: store.config) { _, _ in rebuildIndex() }
+            .onChange(of: store.config) { _, cfg in
+                rebuildIndex()
+                if week > cfg.totalWeeks { go(to: max(1, cfg.totalWeeks)) }
+            }
             .onChange(of: scrolledWeek) { _, v in if let v, v != week { week = v } }
             .sensoryFeedback(.selection, trigger: createMode?.id)
             .sheet(item: $createMode) { CourseEditView(mode: $0) }
@@ -110,7 +113,7 @@ struct WeekView: View {
 
     private func rebuildIndex() {
         var idx: [Int: [Int: [CourseDTO]]] = [:]
-        let enrolled = all.filter { $0.status == .enrolled }
+        let enrolled = store.courses.filter { $0.status == .enrolled }
         for w in 1...max(1, store.config.totalWeeks) {
             var byDay: [Int: [CourseDTO]] = [:]
             for c in enrolled where c.occurs(inWeek: w) { byDay[c.weekday, default: []].append(c) }
@@ -254,8 +257,8 @@ struct WeekPageView: View, Equatable {
             // 空格触控层：反算节次，预填添加
             Color.clear
                 .contentShape(Rectangle())
-                .gesture(SpatialTapGesture().onEnded { value in
-                    let idx = Int(value.location.y / rowH)
+                .onTapGesture(coordinateSpace: .local) { location in
+                    let idx = min(max(Int(location.y / rowH), 0), max(0, periods.count - 1))
                     guard periods.indices.contains(idx) else { return }
                     let p = periods[idx].period
                     let occupied = Set(dayCourses.flatMap { $0.startPeriod...$0.endPeriod })
@@ -263,7 +266,7 @@ struct WeekPageView: View, Equatable {
                     let nextP = idx + 1 < periods.count ? periods[idx + 1].period : p
                     let ep = occupied.contains(nextP) ? p : nextP
                     onTapEmpty(wd, p, ep)
-                })
+                }
                 .frame(height: h)
 
             ForEach(dayCourses) { cell($0) }

@@ -51,6 +51,7 @@ final class ScheduleStore {
     var selectedTab: AppTab = .today
     var highlightedCourseID: UUID?
     var dataVersion = 0
+    private(set) var courses: [CourseDTO] = []
 
     func seedSampleIfNeeded(in context: ModelContext) async {
         let count = (try? context.fetchCount(FetchDescriptor<CourseRecord>())) ?? 0
@@ -62,9 +63,9 @@ final class ScheduleStore {
     }
 
     func syncAll(from context: ModelContext) async {
-        dataVersion += 1
         let desc = FetchDescriptor<CourseRecord>(sortBy: [SortDescriptor(\.weekday), SortDescriptor(\.startPeriod)])
         let dtos = ((try? context.fetch(desc)) ?? []).map { $0.toDTO() }
+        if dtos != courses { courses = dtos; dataVersion += 1 }
         SharedStore.saveSnapshot(courses: dtos, config: config)
         WidgetCenter.shared.reloadAllTimelines()
         await NotificationManager.shared.reschedule(courses: dtos, config: config)

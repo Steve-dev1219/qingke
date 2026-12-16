@@ -6,6 +6,11 @@ import Foundation
 @MainActor
 enum LiveActivityManager {
     static var isAvailable: Bool { ActivityAuthorizationInfo().areActivitiesEnabled }
+    private static let dismissedKey = "qingke.liveActivity.dismissedOccurrence"
+    private static var syncing = false
+    private static var pending: ([CourseDTO], SemesterConfig)?
+    private static var observedIDs: Set<String> = []
+    private static var programmaticallyEndedIDs: Set<String> = []
 
     static func state(for o: ScheduledOccurrence, next: ScheduledOccurrence?) -> NextCourseActivityAttributes.ContentState {
         .init(courseName: o.course.name, room: o.course.room, teacher: o.course.teacher,
@@ -17,29 +22,55 @@ enum LiveActivityManager {
 
     static func start(for occurrence: ScheduledOccurrence, semesterName: String, next: ScheduledOccurrence? = nil) {
         guard isAvailable else { return }
+        UserDefaults.standard.removeObject(forKey: dismissedKey)
         let st = state(for: occurrence, next: next)
         Task {
             await endAll()
             let content = ActivityContent(state: st, staleDate: occurrence.endDate)
             if let act = try? Activity.request(attributes: NextCourseActivityAttributes(semesterName: semesterName),
                                                content: content, pushType: nil) {
-                Task {
-                    for await st in act.activityStateUpdates where st == .dismissed {
-                        UserDefaults.standard.set(occurrence.id, forKey: dismissedKey)
+                observeDismissal(activityID: act.id, occurrenceID: occurrence.id)
+            }
+        }
+    }
+
+    /// 监听用户划掉活动（按 activity.id 去重；程序主动 end 的不记 dismissed）
+    private static func observeDismissal(activityID: String, occurrenceID: String) {
+        guard !observedIDs.contains(activityID) else { return }
+        observedIDs.insert(activityID)
+        Task.detached {
+            for a in Activity<NextCourseActivityAttributes>.activities where a.id == activityID {
+                for await s in a.activityStateUpdates where s == .dismissed {
+                    await MainActor.run {
+                        if !programmaticallyEndedIDs.contains(activityID) {
+                            UserDefaults.standard.set(occurrenceID, forKey: dismissedKey)
+                        }
+                        observedIDs.remove(activityID)
+                        programmaticallyEndedIDs.remove(activityID)
                     }
                 }
             }
         }
     }
 
-    /// 前台自动同步：窗口内有课则预启动/更新，无课则结束。由 syncAll 与 scenePhase 触发。
-    private static var syncing = false
-    private static let dismissedKey = "qingke.liveActivity.dismissedOccurrence"
-
+    /// 前台自动同步：窗口内有课则预启动/更新，无课则结束。并发调用走 pending 合并，不吞最新请求。
     static func autoSync(courses: [CourseDTO], config: SemesterConfig) {
-        guard isAvailable, config.autoLiveActivityEnabled ?? true, !syncing else { return }
+        guard isAvailable else { return }
+        if syncing { pending = (courses, config); return }
         syncing = true
-        defer { syncing = false }
+        var job: ([CourseDTO], SemesterConfig)? = (courses, config)
+        while let (cs, cfg) = job {
+            performSync(courses: cs, config: cfg)
+            job = pending; pending = nil
+        }
+        syncing = false
+    }
+
+    private static func performSync(courses: [CourseDTO], config: SemesterConfig) {
+        guard config.autoLiveActivityEnabled ?? true else {
+            Task { await endAll() }
+            return
+        }
         let now = Date.now
         let window = TimeInterval((config.liveActivityWindowHours ?? 4) * 3600)
         guard let occ = ScheduleQuery.currentOrNextOccurrence(from: courses, at: now, config: config, horizonDays: 1),
@@ -47,18 +78,25 @@ enum LiveActivityManager {
             Task { await endAll() }
             return
         }
-        if UserDefaults.standard.string(forKey: dismissedKey) == occ.id,
-           Activity<NextCourseActivityAttributes>.activities.isEmpty { return }
+        let existing = Activity<NextCourseActivityAttributes>.activities
+        if UserDefaults.standard.string(forKey: dismissedKey) == occ.id, existing.isEmpty { return }
         let next = ScheduleQuery.upcomingOccurrences(from: courses, from: occ.endDate, days: 1, config: config).first
         let st = state(for: occ, next: next)
-        let existing = Activity<NextCourseActivityAttributes>.activities
-        if existing.count > 1 {
-            Task { for a in existing.dropFirst() { await a.end(nil, dismissalPolicy: .immediate) } }
-        }
         if let cur = existing.first {
-            if cur.content.state == st { return }
-            if cur.content.state.occurrenceId == st.occurrenceId {
-                Task { await cur.update(ActivityContent(state: st, staleDate: occ.endDate)) }
+            observeDismissal(activityID: cur.id, occurrenceID: occ.id)
+            if cur.content.state == st, existing.count == 1 { return }
+            // agy 修法：detached 只捕获 Sendable 值，在非隔离上下文重新取 activities
+            let keepID = cur.id
+            let staleDate = occ.endDate
+            let sameOccurrence = cur.content.state.occurrenceId == st.occurrenceId
+            if sameOccurrence {
+                Task.detached {
+                    let content = ActivityContent(state: st, staleDate: staleDate)
+                    for a in Activity<NextCourseActivityAttributes>.activities {
+                        if a.id == keepID { await a.update(content) }
+                        else { await a.end(nil, dismissalPolicy: .immediate) }
+                    }
+                }
                 return
             }
         }
@@ -67,6 +105,7 @@ enum LiveActivityManager {
 
     static func endAll() async {
         for activity in Activity<NextCourseActivityAttributes>.activities {
+            await MainActor.run { programmaticallyEndedIDs.insert(activity.id) }
             await activity.end(nil, dismissalPolicy: .immediate)
         }
     }
