@@ -105,7 +105,7 @@ enum LiveActivityManager {
 
     static func endAll() async {
         for activity in Activity<NextCourseActivityAttributes>.activities {
-            await MainActor.run { programmaticallyEndedIDs.insert(activity.id) }
+            programmaticallyEndedIDs.insert(activity.id)
             await activity.end(nil, dismissalPolicy: .immediate)
         }
     }

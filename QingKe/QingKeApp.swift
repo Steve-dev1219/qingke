@@ -3,11 +3,12 @@ import SwiftUI
 import UserNotifications
 
 /// 课前通知点击 / 快捷按钮：进前台后立刻为下一节课开启灵动岛
+@MainActor
 final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
-    @MainActor static let shared = NotificationDelegate()
-    var onStartLive: (() -> Void)?
+    static let shared = NotificationDelegate()
+    var onStartLive: (@MainActor () -> Void)?
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        await MainActor.run { onStartLive?() }
+        onStartLive?()
     }
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
         [.banner, .sound]
