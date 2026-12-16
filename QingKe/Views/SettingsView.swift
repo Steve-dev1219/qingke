@@ -369,8 +369,9 @@ struct BackgroundPickerView: View {
             }
             Section("样式") {
                 Button { set(.system) } label: { row("跟随系统", selected: bg.config.style == .system) }
+                let isPhoto = bg.config.style == .photo
                 PhotosPicker(selection: $pickerItem, matching: .images) {
-                    row("从相册选择图片", selected: bg.config.style == .photo)
+                    HStack { Text("从相册选择图片").foregroundStyle(.primary); Spacer(); if isPhoto { Image(systemName: "checkmark").foregroundStyle(Color.accentColor) } }
                 }
             }
             Section("青春渐变") {
